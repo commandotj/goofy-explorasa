@@ -45,10 +45,11 @@
 
 ### 检查清单
 
-- [ ] `ResizableTable.tsx` onSelectStart/onMouseDown 阻断 Shift 拖拽限制
-- [ ] `filePaneDropAction.ts` 重构 moveOnDrop 修饰键判定
-- [ ] `filePaneDropModifiers.test.ts` 补全测试覆盖
-- [ ] Jest 测试 `pnpm --filter @explorasa/desktop test` 全绿
+- [x] `ResizableTable.tsx` 将 Shift 单击选区与跨窗格拖动分开处理
+- [x] `filePaneDropAction.ts` 重构放下时的修饰键判定
+- [x] Jest 和 Playwright 覆盖先按、途中按、松开 Shift 与取消拖放
+- [x] Jest 测试 `pnpm --filter @explorasa/desktop test` 全绿
+- [ ] Tauri 真壳手验两种 Shift 手势、松开 Shift 复制和 Esc 取消
 
 ---
 

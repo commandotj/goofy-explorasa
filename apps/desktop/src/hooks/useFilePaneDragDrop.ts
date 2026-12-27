@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { watchShiftDrag } from "../app/filePaneShiftDrag";
 import {
   FILE_PANE_DRAG_HOVER_EVENT,
   ensureFilePaneHtml5DropListeners,
@@ -26,10 +27,30 @@ export function useFilePaneDragDrop({
   getSelectedPaths,
 }: UseFilePaneDragDropOptions) {
   const [isDragOver, setIsDragOver] = useState(false);
+  const cancelShiftDrag = useRef<(() => void) | undefined>(undefined);
 
   useEffect(() => {
     ensureFilePaneHtml5DropListeners();
-  }, []);
+    return () => cancelShiftDrag.current?.();
+  }, [dragDropEnabled, paneIndex]);
+
+  const handleRowMouseDown = useCallback(
+    (rowIndex: number, event: React.MouseEvent) => {
+      if (!dragDropEnabled || !event.shiftKey || event.button !== 0) return;
+      if ((event.target as Element).closest("input, textarea, button, [contenteditable]")) {
+        return;
+      }
+      cancelShiftDrag.current?.();
+      const paths = getSelectedPaths(rowIndex);
+      if (paths.length) {
+        cancelShiftDrag.current = watchShiftDrag(event, {
+          sourcePaneIndex: paneIndex,
+          paths,
+        });
+      }
+    },
+    [dragDropEnabled, getSelectedPaths, paneIndex],
+  );
 
   useEffect(() => {
     const onHover = (event: Event) => {
@@ -92,6 +113,7 @@ export function useFilePaneDragDrop({
   return {
     rowDraggable: dragDropEnabled,
     isDragOver,
+    handleRowMouseDown,
     handleRowDragStart,
     handleRowDragEnd,
     handleDragEnter,

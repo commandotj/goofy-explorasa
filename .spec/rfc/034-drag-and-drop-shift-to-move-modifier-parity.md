@@ -8,7 +8,7 @@
 | **阶段**     | Phase 6 — TC Parity Closure                       |
 | **作者**     | Explorasa Core Team                               |
 | **创建日期** | 2026-07-31                                        |
-| **最后更新** | 2026-07-31                                        |
+| **最后更新** | 2026-12-27                                        |
 | **依赖**     | RFC-022 (Drag & Drop), RFC-001, RFC-016           |
 
 ---
@@ -37,7 +37,7 @@
 
 ### 1. 为什么“先按住 Shift 无法拖拽” (Scenario A)
 * **原因**: 在 `ResizableTable` 的文件行容器上，当用户按住 `Shift` 时，`mousedown` 和随后的划动会被系统和浏览器渲染引擎默认当成 `Text Selection` (区间选择) 动作，从而抑制了 `dragstart` 的分发。
-* **解决**: 在 `ResizableTable.tsx` / `FilePane.tsx` 的行元素上加上 `onMouseDown` 或 `onDragStart` 优化，若是拖拽状态（即使按住 Shift），也通过 `window.getSelection()?.removeAllRanges()` 或合理拦截 `selectstart` 默认行为，强制唤起原生 HTML5 拖拽环。
+* **解决**: 在 Chrome 和 WebKit 中，清空选区或拦截 `selectstart` 仍可能收不到 `dragstart`。按住 Shift 在文件行按下左键时跟踪本次手势。原生拖放一旦启动就交还控制权，否则移动满 5 像素才显示拖动预览，放下时走相同的 `commitFilePaneDrop` 校验与提交路径。Shift 单击保留区间选择，Esc 或窗口失焦取消拖动。
 
 ### 2. 为什么“拖拽中途按住 Shift，Drop 丢失 Shift” (Scenario B)
 * **原因**: Tauri UI 线程或 Webview 底层在操作系统 Drag-loop (拖拽循环) 期间，直接吞掉了标准的 window `mouseup`/`pointerup` 事件。已有的 `onPointerReleaseDuringDrag` 监听器根本收不到回调。
@@ -50,7 +50,8 @@
 
 ## Implementation Checklist
 
-- [ ] **`ResizableTable.tsx`**: 增加 `selectstart` / `mousedown` 拦截逻辑，支持 `Shift` 按住时起拖。
-- [ ] **`filePaneDropAction.ts`**: 重构 `resolveMoveOnDrop` 与修饰键识别流，移除不稳的全局 `mouseup` 耦合，直连事件自带修饰符。
-- [ ] **`filePaneDropModifiers.test.ts`**: 补充并调整 Mock 单元测试。
-- [ ] 保证全套测试 `pnpm --filter @explorasa/desktop test` 绿。
+- [x] **`ResizableTable.tsx`**: 将按下手势交给文件窗格，支持按住 Shift 起拖。
+- [x] **`filePaneDropAction.ts`**: 优先读取放下事件，自带修饰键缺失时参考本次拖动的最近状态，原生拖放无需等待 `mouseup`。
+- [x] 补充修饰键和提交生命周期单元测试，以及真实鼠标手势的 Playwright 用例。
+- [x] 全套测试 `pnpm --filter @explorasa/desktop test` 通过。
+- [ ] 在 Tauri 真壳中手动验收两种手势及取消操作。

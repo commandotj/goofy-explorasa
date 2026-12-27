@@ -58,6 +58,10 @@ function mockPlanVfsOperation(args?: Record<string, unknown>) {
     };
   }
 
+  if (sources.length && (args?.op === "copy" || args?.op === "move")) {
+    return { kind: "fileOps" as const, type: args.op, sources, dest };
+  }
+
   return {
     kind: "unsupported" as const,
     reason: "E2E mock: 非归档操作未模拟",

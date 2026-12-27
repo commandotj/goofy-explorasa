@@ -153,6 +153,51 @@ describe("filePaneDrop regression", () => {
   });
 
   describe("F5/F6 parity (doCopy/doMove, not doCopyTo)", () => {
+    it.each([
+      { shifts: [true], move: true },
+      { shifts: [true, false], move: false },
+    ])("uses the latest dragover when drop loses Shift: $shifts", ({ shifts, move }) => {
+      const doCopy = jest.fn();
+      const doMove = jest.fn();
+      const uninstall = installAppDropCommitListener({ doCopy, doMove });
+      try {
+        seedDrag();
+        for (const shiftKey of shifts) {
+          window.dispatchEvent(new MouseEvent("dragover", { shiftKey }));
+        }
+        // WebView 不一定发送 mouseup，drop 上的修饰键也可能为空。
+        expect(handleFilePaneDropEvent(1, makeDropEvent(false))).toBe(true);
+        expect(move ? doMove : doCopy).toHaveBeenCalledWith(0, ["/src/a.txt"]);
+        expect(move ? doCopy : doMove).not.toHaveBeenCalled();
+      } finally {
+        uninstall();
+      }
+    });
+
+    it("honors a Shift release after the last dragover", () => {
+      seedDrag();
+      window.dispatchEvent(new MouseEvent("dragover", { shiftKey: true }));
+      expect(resolveFilePaneDropShiftKey(makeDropEvent(false))).toBe(true);
+      window.dispatchEvent(new KeyboardEvent("keyup", { key: "Shift" }));
+      expect(resolveFilePaneDropShiftKey(makeDropEvent(false))).toBe(false);
+    });
+
+    it("does not commit again from a synchronous drop listener", () => {
+      seedDrag();
+      const nested = jest.fn();
+      const onCommit = () => {
+        nested(handleFilePaneDropEvent(1, makeDropEvent()));
+      };
+      const uninstall = installAppDropCommitListener({ doCopy: onCommit, doMove: onCommit });
+      try {
+        expect(handleFilePaneDropEvent(1, makeDropEvent())).toBe(true);
+        expect(nested).toHaveBeenCalledTimes(1);
+        expect(nested).toHaveBeenCalledWith(false);
+      } finally {
+        uninstall();
+      }
+    });
+
     it("end-to-end: drop commit calls doCopy(sourcePane, paths)", () => {
       const doCopy = jest.fn();
       const doMove = jest.fn();
@@ -302,7 +347,7 @@ describe("filePaneDrop regression", () => {
       resetFilePaneDropActionState();
     });
 
-    it("REGRESSION: dropHandled set synchronously on schedule (same-tick re-entry)", () => {
+    it("REGRESSION: dropHandled blocks same-tick re-entry", () => {
       seedDrag();
       expect(handleFilePaneDropEvent(1, makeDropEvent())).toBe(true);
       expect(handleFilePaneDropEvent(1, makeDropEvent())).toBe(false);

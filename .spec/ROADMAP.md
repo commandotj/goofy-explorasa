@@ -44,7 +44,7 @@
 | Phase 8 | RFC-030 | Plugin & Lister Ecosystem | ⏸️ Deferred | 插件生态；无时间表，TC parity 不依赖 |
 | Phase 6 | RFC-032 | Custom Title Bar & App Shell Layout | ✅ 完成 | `AppShell`/`CustomTitleBar`；见 layout skill |
 | Phase 8 | RFC-033 | Auto-Updater & GitHub Release Pipeline | 🔨 进行中 | macOS/Linux 优先；CI 签名 + GitHub Releases |
-| Phase 6 | RFC-034 | Drag-and-Drop Shift-to-Move Modifier Parity | 🔨 进行中 | 拖拽起拖判定与 Shift 放下修饰键识别 |
+| Phase 6 | RFC-034 | Drag-and-Drop Shift-to-Move Modifier Parity | 🔨 进行中 | Shift 起拖与放下逻辑已覆盖，待 Tauri 真壳验收 |
 | Phase 8 | RFC-035 | Brand Identity: 双域 · Explorasa | ✅ 完成 | 图标与用户可见名称已交付；内部身份保持 Explorasa；签名门禁属 RFC-033 |
 
 

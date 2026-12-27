@@ -200,6 +200,7 @@ const FilePane: React.FC<{ paneIndex: 0 | 1 }> = ({ paneIndex }) => {
   const {
     rowDraggable,
     isDragOver,
+    handleRowMouseDown,
     handleRowDragStart,
     handleRowDragEnd,
     handleDragEnter,
@@ -619,6 +620,7 @@ const FilePane: React.FC<{ paneIndex: 0 | 1 }> = ({ paneIndex }) => {
             isFocused={isFocused}
             onRowClick={setCursorIndex}
             rowDraggable={rowDraggable}
+            onRowMouseDown={handleRowMouseDown}
             onRowDragStart={handleRowDragStart}
             onRowDragEnd={handleRowDragEnd}
             onDragEnter={handleDragEnter}

@@ -4,6 +4,14 @@ import {
 } from "../filePaneDropModifiers";
 
 describe("filePaneDropModifiers", () => {
+  it("keeps a synthetic Shift signal when the WebView omits it", () => {
+    const src = dropModifierSourceFromEvent({
+      shiftKey: true,
+      nativeEvent: { shiftKey: false },
+    });
+    expect(isShiftHeldAtDrop(src)).toBe(true);
+  });
+
   it("isShiftHeldAtDrop false when no shift at drop", () => {
     expect(
       isShiftHeldAtDrop({ shiftKey: false, getModifierState: () => false }, false),

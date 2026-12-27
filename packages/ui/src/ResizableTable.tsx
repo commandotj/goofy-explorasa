@@ -39,6 +39,7 @@ interface ResizableTableProps<T extends object> {
     onRowClick?: (index: number) => void;
     /** 窗格间 HTML5 拖放 */
     rowDraggable?: boolean;
+    onRowMouseDown?: (index: number, event: React.MouseEvent) => void;
     onRowDragStart?: (index: number, event: React.DragEvent) => void;
     onRowDragEnd?: () => void;
     onDragEnter?: (event: React.DragEvent) => void;
@@ -60,6 +61,7 @@ export function ResizableTable<T extends object>({
     isFocused,
     onRowClick,
     rowDraggable = false,
+    onRowMouseDown,
     onRowDragStart,
     onRowDragEnd,
     onDragEnter,
@@ -71,15 +73,13 @@ export function ResizableTable<T extends object>({
     const handleCheckboxChange = (
         idx: number,
         e:
-            | React.MouseEvent<HTMLInputElement>
+            | React.MouseEvent
             | React.ChangeEvent<HTMLInputElement>
     ) => {
         let newSelected: React.Key[] = [...selectedRowKeys];
         // 兼容 onClick/onChange 事件
-        const event =
-            (e as React.MouseEvent<HTMLInputElement>).nativeEvent ||
-            (e as React.ChangeEvent<HTMLInputElement>).nativeEvent;
-        if (event && event.shiftKey && lastSelected !== null) {
+        const event = e.nativeEvent as MouseEvent;
+        if (event.shiftKey && lastSelected !== null && lastSelected < dataSource.length) {
             // shift 多选：选中区间所有行
             const [start, end] = [lastSelected, idx].sort((a, b) => a - b);
             const range = Array.from(
@@ -302,9 +302,21 @@ export function ResizableTable<T extends object>({
                                 data-row-index={idx}
                                 className={rowCls}
                                 draggable={rowDraggable}
+                                onMouseDown={(e) => onRowMouseDown?.(idx, e)}
                                 onDragStart={(e) => onRowDragStart?.(idx, e)}
                                 onDragEnd={onRowDragEnd}
-                                onClick={() => onRowClick?.(idx)}
+                                onClickCapture={(e) => {
+                                    if (!rowDraggable || !e.shiftKey) return;
+                                    if ((e.target as Element).closest("input, textarea, button, [contenteditable]")) return;
+                                    // Shift 单击才做区间选择，按下时仍允许起拖。
+                                    e.stopPropagation();
+                                    handleCheckboxChange(idx, e);
+                                    onRowClick?.(idx);
+                                }}
+                                onClick={() => {
+                                    if (rowDraggable) setLastSelected(idx);
+                                    onRowClick?.(idx);
+                                }}
                             >
                                 {/* 多选列 */}
                                 <div

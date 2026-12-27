@@ -1,6 +1,6 @@
 /**
  * 放下时 Shift 检测。
- * 规则：dragstart 不看 Shift；仅在 drop / mouseup（松开）时读修饰键。
+ * dragstart 时不决定操作。部分 WebView 会丢失 drop 的修饰键。
  */
 
 export const SHIFT_MODIFIER_KEY = "Shift";
@@ -13,20 +13,24 @@ export type DropModifierSource = {
 export function dropModifierSourceFromEvent(
   event: DropModifierSource & { nativeEvent?: DropModifierSource },
 ): DropModifierSource {
-  const native = event.nativeEvent ?? event;
   return {
-    shiftKey: native.shiftKey,
-    getModifierState: (key) => native.getModifierState?.(key) ?? false,
+    shiftKey: event.shiftKey || event.nativeEvent?.shiftKey,
+    getModifierState: (key) =>
+      Boolean(
+        event.getModifierState?.(key) ||
+        event.nativeEvent?.getModifierState?.(key),
+      ),
   };
 }
 
-/** 放下瞬间是否按住 Shift（含 mouseup 兜底，Tauri drop.shiftKey 常假） */
+/** 以放下时的事件为准，缺少 Shift 信号时参考本次拖动的最近状态。 */
 export function isShiftHeldAtDrop(
   event?: DropModifierSource,
-  pointerReleaseShiftHeld = false,
+  latestShift = false,
 ): boolean {
-  if (pointerReleaseShiftHeld) return true;
-  if (event?.getModifierState?.(SHIFT_MODIFIER_KEY)) return true;
-  if (event?.shiftKey) return true;
-  return false;
+  return Boolean(
+    event?.shiftKey ||
+    event?.getModifierState?.(SHIFT_MODIFIER_KEY) ||
+    latestShift,
+  );
 }
