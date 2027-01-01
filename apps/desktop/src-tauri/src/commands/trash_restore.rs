@@ -17,7 +17,7 @@ struct DeleteUndoManifest {
 
 fn config_root() -> Result<PathBuf, String> {
     let config = dirs::config_dir().ok_or("无法获取系统配置目录")?;
-    Ok(config.join("explorasa"))
+    Ok(config.join("goofy"))
 }
 
 fn vault_root() -> Result<PathBuf, String> {

@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import ProgressDialog from "@explorasa/ui/src/ProgressDialog";
+import ProgressDialog from "@goofy/ui/src/ProgressDialog";
 
 describe("ProgressDialog", () => {
     const baseProps = {

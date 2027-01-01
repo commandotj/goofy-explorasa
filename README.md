@@ -1,8 +1,6 @@
-# Explorasa
+# Goofy
 
-> **E**xplorasa — **Y**et **A**nother **T**otal **C**ommander
-
-跨平台双窗格文件管理器。**Tauri v2 + Vite + React**。
+面向重度文件管理用户的跨平台双窗格文件管理器。**Tauri v2 + Vite + React**。
 
 | 区域 | 说明 |
 |------|------|
@@ -23,7 +21,7 @@
 ## 目录
 
 ```
-explorasa/
+goofy/
 ├── apps/desktop/       Tauri + Vite + React
 ├── packages/ui/        共享组件
 ├── site/               GitHub Pages 站点
@@ -55,9 +53,9 @@ pnpm desktop:build    # tauri build 打桌面安装包
 
 ### 测试
 
-- **单元 / 组件（Jest）**：`pnpm --filter @explorasa/desktop test`（或根目录 `pnpm test` 经 Turborepo 汇总）。
-- **E2E（Playwright，Web 夹具）**：`pnpm --filter @explorasa/desktop e2e`（`apps/desktop/e2e/`，需已 `pnpm install` 且浏览器已安装）。
-- **RFC-023 Tauri 文件操作回归**：`pnpm --filter @explorasa/desktop run e2e:tauri`（Rust `file_ops` / `trash_restore` 单测 + Playwright parity）；CI 见 `.github/workflows/e2e-rfc023.yml`（`workflow_dispatch` / 每周一）。
+- **单元 / 组件（Jest）**：`pnpm --filter @goofy/desktop test`（或根目录 `pnpm test` 经 Turborepo 汇总）。
+- **E2E（Playwright，Web 夹具）**：`pnpm --filter @goofy/desktop e2e`（`apps/desktop/e2e/`，需已 `pnpm install` 且浏览器已安装）。
+- **RFC-023 Tauri 文件操作回归**：`pnpm --filter @goofy/desktop run e2e:tauri`（Rust `file_ops` / `trash_restore` 单测 + Playwright parity）；CI 见 `.github/workflows/e2e-rfc023.yml`（`workflow_dispatch` / 每周一）。
 
 ### 桌面开发端口占用
 

@@ -34,12 +34,17 @@ impl Default for UserCommandsData {
 
 fn user_commands_path() -> Result<PathBuf, String> {
     let config = dirs::config_dir().ok_or("无法获取系统配置目录")?;
+    Ok(config.join("goofy").join(USER_COMMANDS_FILENAME))
+}
+
+fn legacy_user_commands_path() -> Result<PathBuf, String> {
+    let config = dirs::config_dir().ok_or("无法获取系统配置目录")?;
     Ok(config.join("explorasa").join(USER_COMMANDS_FILENAME))
 }
 
 async fn ensure_config_dir() -> Result<(), String> {
     let config = dirs::config_dir().ok_or("无法获取系统配置目录")?;
-    let dir = config.join("explorasa");
+    let dir = config.join("goofy");
     if !dir.exists() {
         fs::create_dir_all(&dir)
             .await
@@ -51,10 +56,16 @@ async fn ensure_config_dir() -> Result<(), String> {
 #[tauri::command]
 pub async fn load_user_commands() -> Result<UserCommandsData, String> {
     let path = user_commands_path()?;
-    if !path.exists() {
-        return Ok(UserCommandsData::default());
-    }
-    let content = fs::read_to_string(&path)
+    let read_path = if path.exists() {
+        path
+    } else {
+        let legacy = legacy_user_commands_path()?;
+        if !legacy.exists() {
+            return Ok(UserCommandsData::default());
+        }
+        legacy
+    };
+    let content = fs::read_to_string(&read_path)
         .await
         .map_err(|e| format!("读取用户命令文件失败: {}", e))?;
     serde_json::from_str(&content).map_err(|e| format!("解析用户命令失败: {}", e))

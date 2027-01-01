@@ -102,7 +102,7 @@ describe("checkForAppUpdates", () => {
 
     expect(mockAsk).toHaveBeenCalledWith(
       expect.any(String),
-      expect.objectContaining({ title: "双域 · Explorasa 更新" })
+      expect.objectContaining({ title: "Goofy 更新" })
     );
   });
 

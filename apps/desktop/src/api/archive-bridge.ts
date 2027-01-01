@@ -4,16 +4,43 @@ import { invoke } from "@tauri-apps/api/core";
 // 常量
 // ---------------------------------------------------------------------------
 
-/** P0 扩展名（与 `crates/explorasa-archive/src/extensions.rs` P0 子集对齐；7z/rar 见 S3/S4） */
+/** 归档扩展名（与 `crates/goofy-archive/src/extensions.rs` 对齐；长后缀在前） */
 export const ARCHIVE_EXTENSIONS = [
+  ".zip.001",
   ".tar.bz2",
-  ".tar.xz",
+  ".tar.zst",
+  ".tar.lz4",
+  ".7z.001",
   ".tar.gz",
-  ".tgz",
+  ".tar.xz",
+  ".tbz2",
+  ".tzst",
+  ".udeb",
+  ".cpio",
+  ".mpkg",
   ".zip",
-  ".7z",
+  ".jar",
+  ".war",
   ".rar",
+  ".tgz",
+  ".txz",
   ".tar",
+  ".bz2",
+  ".zst",
+  ".lz4",
+  ".iso",
+  ".cab",
+  ".deb",
+  ".ipk",
+  ".rpm",
+  ".xar",
+  ".xip",
+  ".pkg",
+  ".7z",
+  ".gz",
+  ".xz",
+  ".ar",
+  ".a",
 ] as const;
 
 export const P0_ARCHIVE_EXTENSIONS = ARCHIVE_EXTENSIONS;

@@ -1,7 +1,8 @@
 import type { PaneTabState } from "./tabsSlice";
 
 /** localStorage 键：左右窗格标签路径与会话状态 */
-export const TAB_STORAGE_KEY = "explorasa-tabs-v1";
+export const TAB_STORAGE_KEY = "goofy-tabs-v1";
+const LEGACY_TAB_STORAGE_KEY = "explorasa-tabs-v1";
 
 /** 持久化的单个标签字段（不含 entries 等运行时数据） */
 export interface PersistedTabData {
@@ -66,7 +67,9 @@ export const saveTabsToLocalStorage = (
 /** 从 localStorage 读取；无效或缺失时返回 null */
 export const loadPersistedTabs = (): PersistedTabsState | null => {
   try {
-    const raw = localStorage.getItem(TAB_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(TAB_STORAGE_KEY) ??
+      localStorage.getItem(LEGACY_TAB_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as PersistedTabsState;
     if (

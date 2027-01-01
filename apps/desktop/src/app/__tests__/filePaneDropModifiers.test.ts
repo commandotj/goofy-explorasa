@@ -1,4 +1,5 @@
 import {
+  hasShiftModifier,
   isShiftHeldAtDrop,
   dropModifierSourceFromEvent,
 } from "../filePaneDropModifiers";
@@ -49,5 +50,26 @@ describe("filePaneDropModifiers", () => {
       },
     });
     expect(src.shiftKey).toBe(true);
+  });
+
+  it("dropModifierSourceFromEvent falls back to outer React event when nativeEvent is false", () => {
+    const src = dropModifierSourceFromEvent({
+      shiftKey: true,
+      getModifierState: (k) => k === "Shift",
+      nativeEvent: {
+        shiftKey: false,
+        getModifierState: () => false,
+      },
+    });
+    expect(hasShiftModifier(src)).toBe(true);
+    expect(src.shiftKey).toBe(true);
+    expect(src.getModifierState?.("Shift")).toBe(true);
+  });
+
+  it("hasShiftModifier handles undefined and checks shiftKey or getModifierState", () => {
+    expect(hasShiftModifier(undefined)).toBe(false);
+    expect(hasShiftModifier({ shiftKey: false, getModifierState: () => false })).toBe(false);
+    expect(hasShiftModifier({ shiftKey: true })).toBe(true);
+    expect(hasShiftModifier({ getModifierState: (k) => k === "Shift" })).toBe(true);
   });
 });

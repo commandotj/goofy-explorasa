@@ -1,6 +1,6 @@
 /** 窗格级文件操作命令（F7/F8 等），供 Tauri 菜单与键盘共用 */
 
-export const FILE_PANE_COMMAND_EVENT = "explorasa:file-pane-command";
+export const FILE_PANE_COMMAND_EVENT = "goofy:file-pane-command";
 
 export type FilePaneCommandType = "create-dir" | "delete";
 

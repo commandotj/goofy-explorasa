@@ -5,7 +5,7 @@ import {
   fetchDirectoryForTab,
   selectActiveTab,
 } from "../app/tabsSlice";
-import { effectiveDir, pathBasename, pathDirname, pathJoin } from "@explorasa/file-ops";
+import { effectiveDir, pathBasename, pathDirname, pathJoin } from "@goofy/file-ops";
 import { openDirectoryDialog, saveFileDialog } from "../api/dialog-bridge";
 import { copyFiles, renameFile } from "../api/file-ops-bridge";
 

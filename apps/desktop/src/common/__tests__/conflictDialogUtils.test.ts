@@ -8,7 +8,7 @@ import {
   CONFLICT_COPY_SOURCE_NEWER,
   middleEllipsis,
   splitPathParentBase,
-} from "@explorasa/ui/src/conflictDialogUtils";
+} from "@goofy/ui/src/conflictDialogUtils";
 
 describe("conflictDialogUtils", () => {
   it("splitPathParentBase 拆分父路径与文件名", () => {

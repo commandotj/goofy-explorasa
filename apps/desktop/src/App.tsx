@@ -16,9 +16,9 @@ import {
   FileCompareView,
   SettingsDialog,
   ConnectDialog,
-} from "@explorasa/ui";
-import type { ConnectDialogConfig, SearchDialogOptions, DirCompareOptions, SettingsTheme, SettingsColorRule } from "@explorasa/ui";
-import "@explorasa/ui/styles";
+} from "@goofy/ui";
+import type { ConnectDialogConfig, SearchDialogOptions, DirCompareOptions, SettingsTheme, SettingsColorRule } from "@goofy/ui";
+import "@goofy/ui/styles";
 import "./App.scss";
 import FilePane from "./components/FilePane";
 import AppShell from "./components/AppShell";
@@ -38,6 +38,7 @@ import {
   onSearchProgress,
 } from "./api/search-bridge";
 import { useFileOps } from "./hooks/useFileOps";
+import { useCurrentDirectoryWatch } from "./hooks/useCurrentDirectoryWatch";
 import {
   FILE_PANE_DROP_COMMIT_EVENT,
   applyFilePaneDropCommit,
@@ -146,7 +147,7 @@ import {
   effectiveDir,
   getLastSessionPath,
   resolveBootstrapPath,
-} from "@explorasa/file-ops";
+} from "@goofy/file-ops";
 import { loadPersistedTabs } from "./app/tabPersistence";
 import { triggerFilePaneCommand } from "./app/filePaneCommandBridge";
 import { applyMenuAction } from "./app/menuActions";
@@ -217,6 +218,15 @@ const App: React.FC = () => {
   // 目录同步状态
   const syncState = useAppSelector((state) => state.sync);
   const pane1Path = useAppSelector((state) => selectActiveTabPath(state, 1));
+
+  const fileOpsBusy =
+    Object.keys(activeOps).length > 0 || conflict != null;
+
+  useCurrentDirectoryWatch({
+    pane0Path,
+    pane1Path,
+    fileOpsBusy,
+  });
 
   const { handleOpenFolder, handleSaveAs } = useNativeDialogs({
     focusedPaneIndex,

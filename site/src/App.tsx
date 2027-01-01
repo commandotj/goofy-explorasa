@@ -8,9 +8,9 @@ const App = () => {
                 padding: "4rem 1rem",
             }}
         >
-            <h1>Explorasa</h1>
+            <h1>Goofy</h1>
             <p>
-                A modern Total Commander alternative built with{" "}
+                A dual-pane file manager for fast, deliberate work with real files. Built with{" "}
                 <strong>Tauri + React</strong>.
             </p>
             <h2>Features</h2>

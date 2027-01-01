@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="双域 · Explorasa">
-  <rect x="112" y="112" width="800" height="800" rx="192" fill="#071718"/>
-  <rect x="170" y="238" width="300" height="548" rx="64" fill="#0e5c5a"/>
-  <rect x="554" y="238" width="300" height="548" rx="64" fill="#74d9cc"/>
-  <rect x="488" y="270" width="48" height="484" rx="24" fill="#ffdf92"/>
-  <path d="M230 352h180M230 444h180M230 536h132" stroke="#d7fffa" stroke-opacity=".72" stroke-width="42" stroke-linecap="round"/>
-  <path d="M614 352h180M614 444h180M614 536h132" stroke="#093735" stroke-opacity=".72" stroke-width="42" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <title>Goofy split-pane hound</title>
+  <path id="bg" d="M 601.62 0 c 147.85 0 221.77 0 278.24 28.77 a 263.99 263.99 0 0 1 115.37 115.37 c 28.77 56.47 28.77 130.39 28.77 278.24 L 1024 601.62 c 0 147.85 0 221.77 -28.77 278.24 a 263.99 263.99 0 0 1 -115.37 115.37 c -56.47 28.77 -130.39 28.77 -278.24 28.77 L 422.38 1024 c -147.85 0 -221.77 0 -278.24 -28.77 a 263.99 263.99 0 0 1 -115.37 -115.37 c -28.77 -56.47 -28.77 -130.39 -28.77 -278.24 L 0 422.38 c 0 -147.85 0 -221.77 28.77 -278.24 a 263.99 263.99 0 0 1 115.37 -115.37 c 56.47 -28.77 130.39 -28.77 278.24 -28.77 Z" fill="#244737"/>
+  <g id="glyph" transform="translate(102.4 102.4) scale(0.8)">
+    <path fill="#FBF8F0" d="M346 258c-94-62-169-9-155 113l28 274c9 86 81 103 125 34 23 118 85 175 177 177 103 2 165-57 184-166 45 65 111 47 121-36l31-259c15-124-61-181-158-128-88-67-263-72-353-9Z"/>
+    <rect x="322" y="399" width="150" height="184" rx="20" fill="#244737"/>
+    <rect x="552" y="399" width="150" height="184" rx="20" fill="#244737"/>
+    <rect x="350" y="428" width="94" height="24" rx="12" fill="#F0A15B"/>
+    <rect x="580" y="428" width="94" height="24" rx="12" fill="#F0A15B"/>
+    <path fill="#F0A15B" d="M464 618c0-30 21-49 48-49s48 19 48 49l-48 43-48-43Z"/>
+    <path fill="#244737" d="M427 689c28 21 56 31 85 31s57-10 85-31l-18 36c-20 21-42 32-67 32s-47-11-67-32l-18-36Z"/>
+  </g>
 </svg>

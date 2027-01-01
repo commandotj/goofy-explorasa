@@ -45,11 +45,9 @@ const CustomTitleBar: React.FC<CustomTitleBarProps> = ({
       style={{ height: CUSTOM_TITLE_BAR_HEIGHT_PX }}
       onPointerDown={handlePointerDown}
     >
-      <span
-        data-tauri-drag-region
-        className="pointer-events-none text-sm font-semibold"
-      >
-        {APP_DISPLAY_NAME}
+      <span data-tauri-drag-region className="pointer-events-none flex items-center gap-2 text-sm font-semibold">
+        <img data-tauri-drag-region src="/icon.svg" alt="" className="h-5 w-5 rounded-[5px]" />
+        <span data-tauri-drag-region>{APP_DISPLAY_NAME}</span>
       </span>
       <TitleBarActions
         isDark={isDark}

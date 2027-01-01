@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import ConflictDialog from "@explorasa/ui/src/ConflictDialog";
+import ConflictDialog from "@goofy/ui/src/ConflictDialog";
 
 describe("ConflictDialog", () => {
     const handlers = {

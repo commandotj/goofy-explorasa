@@ -41,10 +41,10 @@ importers:
       '@emotion/styled':
         specifier: ^11.10.5
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.28)(react@18.3.1))(@types/react@18.3.28)(react@18.3.1)
-      '@explorasa/file-ops':
+      '@goofy/file-ops':
         specifier: workspace:*
         version: link:../../packages/file-ops
-      '@explorasa/ui':
+      '@goofy/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@radix-ui/react-dropdown-menu':

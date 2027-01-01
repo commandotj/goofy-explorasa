@@ -3,7 +3,7 @@ import {
   FILE_PANE_DRAG_HOVER_EVENT,
   ensureFilePaneHtml5DropListeners,
   handleFilePaneDropEvent,
-  resolveFilePaneDropShiftKey,
+  recordFilePaneDragOverModifiers,
 } from "../app/filePaneDropAction";
 import {
   getActiveFilePaneDragPayload,
@@ -70,7 +70,7 @@ export function useFilePaneDragDrop({
   const handleDragOver = useCallback((event: React.DragEvent) => {
     if (!getActiveFilePaneDragPayload()) return;
     event.preventDefault();
-    event.dataTransfer.dropEffect = resolveFilePaneDropShiftKey(event.nativeEvent)
+    event.dataTransfer.dropEffect = recordFilePaneDragOverModifiers(event)
       ? "move"
       : "copy";
   }, []);

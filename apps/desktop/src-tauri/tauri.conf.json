@@ -1,8 +1,8 @@
 {
     "$schema": "../../node_modules/@tauri-apps/cli/config.schema.json",
-    "productName": "Explorasa",
+    "productName": "Goofy",
     "version": "2.1.0",
-    "identifier": "com.explorasa.filemanager",
+    "identifier": "me.systembug.goofy",
     "build": {
         "frontendDist": "../dist",
         "devUrl": "http://localhost:1422",
@@ -18,7 +18,7 @@
     "app": {
         "windows": [
             {
-                "title": "双域 · Explorasa",
+                "title": "Goofy",
                 "label": "main",
                 "width": 1200,
                 "height": 800,

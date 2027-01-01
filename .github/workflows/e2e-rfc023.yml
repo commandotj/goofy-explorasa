@@ -24,7 +24,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
-        run: pnpm --filter @explorasa/desktop exec playwright install chromium
+        run: pnpm --filter @goofy/desktop exec playwright install chromium
 
       - name: RFC-023 e2e:tauri
-        run: pnpm --filter @explorasa/desktop run e2e:tauri
+        run: pnpm --filter @goofy/desktop run e2e:tauri

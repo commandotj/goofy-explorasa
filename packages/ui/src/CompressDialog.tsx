@@ -33,6 +33,8 @@ const FORMAT_OPTIONS = [
   { value: "tar.gz", label: "TAR.GZ (.tar.gz)", ext: ".tar.gz" },
   { value: "tar.bz2", label: "TAR.BZ2 (.tar.bz2)", ext: ".tar.bz2" },
   { value: "tar.xz", label: "TAR.XZ (.tar.xz)", ext: ".tar.xz" },
+  { value: "tar.zst", label: "TAR.ZST (.tar.zst)", ext: ".tar.zst" },
+  { value: "tar.lz4", label: "TAR.LZ4 (.tar.lz4)", ext: ".tar.lz4" },
   { value: "tar", label: "TAR (.tar)", ext: ".tar" },
 ] as const;
 

@@ -102,7 +102,7 @@ mod tests {
     #[test]
     fn extract_path_args_skips_flags_and_exe() {
         let args = vec![
-            "/Applications/Explorasa".into(),
+            "/Applications/Goofy".into(),
             "-h".into(),
             "/tmp/a".into(),
             "--verbose".into(),

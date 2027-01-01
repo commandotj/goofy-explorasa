@@ -37,3 +37,12 @@ __pycache__
 
 # Local visual brainstorming sessions
 .superpowers/
+
+# graphify output
+.graphify/
+
+# local tool output
+.birdify/
+.codegraph/
+.impeccable/review/
+.netify.json

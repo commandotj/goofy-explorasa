@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { ColumnDef } from "@tanstack/react-table";
+import { ArchiveIcon } from "@radix-ui/react-icons";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import {
   fetchDirectoryForTab,
@@ -17,8 +18,8 @@ import {
   RemoteIndicator,
   joinPath,
   formatSize,
-} from "@explorasa/ui";
-import type { DeviceInfo } from "@explorasa/ui";
+} from "@goofy/ui";
+import type { DeviceInfo } from "@goofy/ui";
 import type { FileEntry } from "../api/tauri-bridge";
 import { listDrives } from "../api/tauri-bridge";
 import { isArchiveFile, parseVirtualPath, compressFiles } from "../api/archive-bridge";
@@ -39,8 +40,14 @@ import {
   type ColumnConfig,
   type ColorRule,
 } from "../app/configSlice";
+import { resolveColorRuleForeground } from "../app/colorRuleTheme";
 import { isRemotePath, parseRemotePath, disconnectRemote, buildRemotePath } from "../api/remote-bridge";
 import { removeSession } from "../app/remoteSlice";
+
+const fileDateTimeFormatter = new Intl.DateTimeFormat(undefined, {
+  dateStyle: "short",
+  timeStyle: "short",
+});
 
 /* ------------------------------------------------------------------ */
 /*  类型                                                               */
@@ -170,10 +177,11 @@ const FilePane: React.FC<{ paneIndex: 0 | 1 }> = ({ paneIndex }) => {
     [dispatch, paneIndex]
   );
 
-  /** 目录切换时清空选择 */
+  /** 选中项按行号存储：目录切换或列表内容变化（删除/移动/外部修改）后行号失效，清空选择 */
+  const entryNames = visibleEntries.map((e: FilePaneEntry) => e.name).join("/");
   useEffect(() => {
     setSelectedRowKeys([]);
-  }, [currentPath]);
+  }, [currentPath, entryNames]);
 
   /** 获取选中文件的完整路径列表（优先用选中项，否则用光标所在项） */
   const getSelectedPaths = useCallback(
@@ -386,7 +394,11 @@ const FilePane: React.FC<{ paneIndex: 0 | 1 }> = ({ paneIndex }) => {
 
       const colorStyle: React.CSSProperties = rule
         ? {
-            color: rule.foreground,
+            color: resolveColorRuleForeground(
+              rule.id,
+              rule.foreground,
+              configState.theme.activeThemeId === "light" ? "light" : "dark",
+            ),
             ...(rule.background ? { backgroundColor: rule.background } : {}),
           }
         : {};
@@ -417,7 +429,12 @@ const FilePane: React.FC<{ paneIndex: 0 | 1 }> = ({ paneIndex }) => {
           className={`cursor-pointer hover:underline ${defaultColorCls} ${colorClasses}`}
           style={colorStyle}
         >
-          {nameIsArchive && "\uD83D\uDCE6 "}
+          {nameIsArchive && (
+            <ArchiveIcon
+              aria-hidden="true"
+              className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]"
+            />
+          )}
           {record.name}
         </a>
       );
@@ -448,7 +465,7 @@ const FilePane: React.FC<{ paneIndex: 0 | 1 }> = ({ paneIndex }) => {
             accessorKey: "mtime",
             cell: ({ row }) => {
               const mtime = row.original.mtime;
-              return mtime ? new Date(mtime).toLocaleString() : "";
+              return mtime ? fileDateTimeFormatter.format(mtime) : "";
             },
           } as ColumnDef<FileEntry, any>;
 

@@ -1,7 +1,7 @@
 {
-    "name": "@explorasa/site",
+    "name": "@goofy/site",
     "version": "0.1.0",
-    "description": "Explorasa project site for GitHub Pages",
+    "description": "Goofy project site for GitHub Pages",
     "private": true,
     "type": "module",
     "scripts": {

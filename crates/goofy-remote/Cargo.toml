@@ -1,0 +1,9 @@
+[package]
+name = "goofy-remote"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+suppaftp = { version = "6", features = ["native-tls"] }
+ssh2 = "0.9"

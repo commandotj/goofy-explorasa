@@ -1,9 +1,9 @@
-//! 归档 IPC — 薄封装；业务逻辑在 `explorasa-archive` + `vfs_commands`（RFC-019 V2）。
+//! 归档 IPC — 薄封装；业务逻辑在 `goofy-archive` + `vfs_commands`（RFC-019 V2）。
 
 use std::path::{Path, PathBuf};
 
-use explorasa_archive::{ArchiveEntry, ArchiveFormat};
-use explorasa_vfs::{archive_display_path, plan_operation, OperationPlan, VfsOperation};
+use goofy_archive::{ArchiveEntry, ArchiveFormat};
+use goofy_vfs::{archive_display_path, plan_operation, OperationPlan, VfsOperation};
 
 use crate::commands::vfs_commands::{execute_operation_plan, list_vfs_impl, vfs_entry_to_archive_entry};
 

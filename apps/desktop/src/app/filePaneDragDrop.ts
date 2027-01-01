@@ -1,8 +1,8 @@
-/** 窗格间拖放 MIME（仅 Explorasa 内部识别） */
-export const FILE_PANE_DRAG_MIME = "application/x-explorasa-file-pane-drag";
+/** 窗格间拖放 MIME（仅 Goofy 内部识别） */
+export const FILE_PANE_DRAG_MIME = "application/x-goofy-file-pane-drag";
 
 /** WebView 对自定义 MIME 支持不稳；text/plain 作备用载体 */
-export const FILE_PANE_DRAG_PLAIN_PREFIX = "explorasa-file-pane:";
+export const FILE_PANE_DRAG_PLAIN_PREFIX = "goofy-file-pane:";
 
 /** 同源拖放会话（dragover/drop 阶段 WebView 常读不到 getData） */
 let activeDragSerialized: string | null = null;

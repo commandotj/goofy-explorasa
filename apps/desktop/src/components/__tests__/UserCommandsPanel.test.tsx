@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import UserCommandsPanel from "@explorasa/ui/src/UserCommandsPanel";
+import UserCommandsPanel from "@goofy/ui/src/UserCommandsPanel";
 
 describe("UserCommandsPanel", () => {
   it("renders saved commands and runs on click", () => {

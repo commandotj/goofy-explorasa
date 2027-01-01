@@ -15,8 +15,11 @@
 | RFC-031 | ✅ 完成 | 见 **§ RFC-031**；归档于 `.spec/rfc/completed/` |
 | RFC-032 | ✅ 完成 | 见 **§ RFC-032**；归档于 `.spec/rfc/completed/` |
 | RFC-033 | 🔨 进行中 | 见 **§ RFC-033** |
-| RFC-034 | 🔨 进行中 | 见 **§ RFC-034** |
+| RFC-034 | ✅ 完成 | 见 **§ RFC-034**；归档于 `.spec/rfc/completed/` |
 | RFC-035 | ✅ 完成 | 见 **§ RFC-035**；归档于 `.spec/rfc/completed/` |
+| RFC-036 | ✅ 完成 | 见 **§ RFC-036**；归档于 `.spec/rfc/completed/` |
+| RFC-037 | ✅ 完成 | `.spec/rfc/completed/0037-specify-format-migration.md` |
+| RFC-038 | ✅ 完成 | `.spec/rfc/completed/0038-goofy-brand-refresh.md` |
 | RFC-019 | ✅ P1 | P2 未排期 |
 
 ---
@@ -38,17 +41,33 @@
 
 ---
 
-## RFC-034: Drag-and-Drop Shift-to-Move Modifier Parity
+## RFC-036: Current Directory External Refresh
 
-**状态**: 🔨 进行中（与 `ROADMAP.md` 一致）  
-**规格**: `.spec/rfc/034-drag-and-drop-shift-to-move-modifier-parity.md`
+**状态**: ✅ 完成（2026-11-21；与 `ROADMAP.md` 一致）  
+**规格**: `.spec/rfc/completed/0036-current-directory-external-refresh.md`
 
 ### 检查清单
 
-- [ ] `ResizableTable.tsx` onSelectStart/onMouseDown 阻断 Shift 拖拽限制
-- [ ] `filePaneDropAction.ts` 重构 moveOnDrop 修饰键判定
-- [ ] `filePaneDropModifiers.test.ts` 补全测试覆盖
-- [ ] Jest 测试 `pnpm --filter @explorasa/desktop test` 全绿
+- [x] Rust `notify` + `dir_watch_commands.rs`（路径切换 drop 旧 watcher）
+- [x] `sync_current_dir_watches` / `current-dir-changed` 事件
+- [x] 前端 `useCurrentDirectoryWatch` + `resolveWatchableDirPath`
+- [x] `App.tsx` 接入；`fileOpsBusy` 门控
+- [x] Jest `watchableDirPath.test.ts` + `useCurrentDirectoryWatch.test.tsx` + Rust `dir_watch_commands` 单测
+- [x] 归档至 `.spec/rfc/completed/` 并在 ROADMAP 标 Implemented
+
+---
+
+## RFC-034: Drag-and-Drop Shift-to-Move Modifier Parity
+
+**状态**: ✅ 完成（2026-11-21；与 `ROADMAP.md` 一致）  
+**规格**: `.spec/rfc/completed/0034-drag-and-drop-shift-to-move-modifier-parity.md`
+
+### 检查清单
+
+- [x] `ResizableTable.tsx` onSelectStart/onMouseDown 阻断 Shift 拖拽限制
+- [x] `filePaneDropAction.ts` 重构 moveOnDrop 修饰键判定
+- [x] `filePaneDropModifiers.test.ts` 补全测试覆盖
+- [x] Jest 测试 `pnpm --filter @goofy/desktop test` 全绿
 
 ---
 
@@ -86,7 +105,7 @@
 - [x] 每窗格 `DeviceBar` / 状态栏保留；`showStatusBar` + `shrink-0`
 - [x] `theme-surfaces.css` + Solarized Dark 壳层统一
 - [x] 撤销 `AppTopChrome` / `ThemeSwitcher` fixed 浮层
-- [x] `pnpm --filter @explorasa/desktop test` 全绿
+- [x] `pnpm --filter @goofy/desktop test` 全绿
 
 ---
 
@@ -115,7 +134,7 @@
 ### 检查清单
 
 - [x] 根目录 `Cargo.toml` 配置 Cargo Workspace
-- [x] 创建各领域 crate (`crates/explorasa-core-ops`, `crates/explorasa-archive`, `crates/explorasa-search`, `crates/explorasa-sync`, `crates/explorasa-remote`, `crates/explorasa-rename`)
+- [x] 创建各领域 crate (`crates/goofy-core-ops`, `crates/goofy-archive`, `crates/goofy-search`, `crates/goofy-sync`, `crates/goofy-remote`, `crates/goofy-rename`)
 - [x] 拆分与迁移 Rust 代码，`apps/desktop/src-tauri` 依赖 workspace crates
 - [x] 校验 `cargo check` 编译通过
 
@@ -190,7 +209,7 @@
 
 | 项 | 时机 | 记录位置 |
 |----|------|----------|
-| `explorasa-vfs` crate 骨架 | V1 开工前 | 根 `Cargo.toml` workspace |
+| `goofy-vfs` crate 骨架 | V1 开工前 | 根 `Cargo.toml` workspace |
 | sevenz crate 选型 | S3 开工前 ≤2 天 | **选用 `sevenz-rust2` 0.19.4 · Apache-2.0 · 2026-07-31** |
 | RAR license | S4 开工前 | **选用 `rars` 0.4.7 · MIT OR Apache-2.0 · 纯 Rust · 2026-07-31** |
 
@@ -208,7 +227,7 @@
 - [x] `commitFilePaneDrop` → `applyFilePaneDropCommit` → `doCopy`/`doMove`（默认复制，Shift=移动）
 - [x] 窗格 `onDrop` + 全局 capture 双路径提交
 - [x] WebKit `dragend` 先于 `drop`：延迟 session 清理 + `dropHandled` 生命周期
-- [x] 对侧悬停 ring（`explorasa:file-pane-drag-hover`）
+- [x] 对侧悬停 ring（`goofy:file-pane-drag-hover`）
 - [x] Jest：`filePaneDropRegression` + `filePaneDropBridge` + `useFilePaneDragDrop` + `filePanePointerDrag.integration`
 - [x] `dragDropEnabled: false`（`tauri.conf.json`）
 - [x] 手测：重复拖放触发冲突框（与 F5 一致）
@@ -292,7 +311,7 @@
 #### 测试
 
 - [ ] Jest：`effectiveDir` / fallback 纯函数（空串、空格、有路径、home 为 null）
-- [ ] 手测：无 `localStorage` 首次启动；有 `explorasa-tabs-v1` 恢复后路径不被错误覆盖
+- [ ] 手测：无 `localStorage` 首次启动；有 `goofy-tabs-v1` 恢复后路径不被错误覆盖
 
 #### 交付同步
 
@@ -327,3 +346,47 @@
 **状态**: ✅ 完成（与 `ROADMAP.md` 一致）
 
 **说明**: 核心文件操作、进度/冲突对话框与快捷键已由后续 RFC（含 013 测试覆盖）继承；全链路 Playwright 仍以 RFC-013 备注为准。
+
+## Active
+
+- [ ] Implement RFC 0027: File Utilities Toolbox (RFC 0027)
+- [ ] Implement RFC 0017: Search & Duplicate Finder (RFC 0017)
+- [ ] Implement RFC 0022: Customization & Tab Parity (RFC 0022)
+- [ ] Implement RFC 0028: Sync & Compare Advanced (RFC 0028)
+- [ ] Implement RFC 0018: Quick View & Viewer Parity (RFC 0018)
+- [ ] Implement RFC 0020: Command Line Parity (RFC 0020)
+- [ ] Implement RFC 0025: Directory Tree & Branch View (RFC 0025)
+- [ ] Implement RFC 0026: Selection Mask & Keyboard Help (RFC 0026)
+- [ ] Implement RFC 0021: FTP/SFTP Advanced (RFC 0021)
+- [ ] Implement RFC 0029: TC Button Bar & User Macros (RFC 0029)
+- [ ] Implement RFC 0019: Archive Format Parity P2 (RFC 0019)
+- [ ] Implement RFC 0033: Auto-Updater & GitHub Release Pipeline (RFC 0033)
+- [ ] Implement RFC 0030: Plugin & Lister Ecosystem — Deferred (RFC 0030)
+
+## Done
+
+- [x] Implement RFC 0001: Core File Operations (RFC 0001)
+- [x] Implement RFC 0002: Multi-Tab Support (RFC 0002)
+- [x] Implement RFC 0003: Keyboard Navigation (RFC 0003)
+- [x] Implement RFC 0004: Search & Filter (RFC 0004)
+- [x] Implement RFC 0005: File Viewer (RFC 0005)
+- [x] Implement RFC 0006: Archive Handling (RFC 0006)
+- [x] Implement RFC 0007: Command Line Bar (RFC 0007)
+- [x] Implement RFC 0008: Bookmarks & Favorites (RFC 0008)
+- [x] Implement RFC 0009: Multi-Rename Tool (RFC 0009)
+- [x] Implement RFC 0010: Directory Sync & Comparison (RFC 0010)
+- [x] Implement RFC 0011: FTP/SFTP Client (RFC 0011)
+- [x] Implement RFC 0012: Customization, Columns & Theming (RFC 0012)
+- [x] Implement RFC 0013: Extended TC Parity & Quality P0 (RFC 0013)
+- [x] Implement RFC 0014: Home Directory & Startup Defaults P0 (RFC 0014)
+- [x] Implement RFC 0015: Rust Backend Cargo Workspace Refactoring (RFC 0015)
+- [x] Implement RFC 0016: Core File Operations Parity P0+P1 (RFC 0016)
+- [x] Implement RFC 0023: Extended Parity P1 Closure (RFC 0023)
+- [x] Implement RFC 0024: Native Dialogs & Startup Preferences (RFC 0024)
+- [x] Implement RFC 0031: Single Instance Execution (RFC 0031)
+- [x] Implement RFC 0032: Custom Title Bar & App Shell Layout (RFC 0032)
+- [x] Implement RFC 0034: Drag-and-Drop Shift-to-Move Modifier Parity (RFC 0034)
+- [x] Implement RFC 0035: Brand Identity: 双域 · Explorasa (RFC 0035)
+- [x] Implement RFC 0036: Current Directory External Refresh (RFC 0036)
+- [x] Implement RFC 0037: Migrate .spec to specify 4-digit format (RFC 0037)
+- [x] Implement RFC 0038: Goofy Brand Refresh (RFC 0038)

@@ -3,7 +3,8 @@ use tauri::AppHandle;
 use tauri::Manager;
 
 /// 配置文件名常量
-const CONFIG_FILE_NAME: &str = "explorasa-config.json";
+const CONFIG_FILE_NAME: &str = "goofy-config.json";
+const LEGACY_CONFIG_FILE_NAME: &str = "explorasa-config.json";
 
 /// 获取配置文件完整路径，不存在则创建配置目录
 async fn resolve_config_path(app: &AppHandle) -> Result<std::path::PathBuf, String> {
@@ -25,12 +26,17 @@ async fn resolve_config_path(app: &AppHandle) -> Result<std::path::PathBuf, Stri
 #[tauri::command]
 pub async fn load_config(app: AppHandle) -> Result<Value, String> {
     let config_path = resolve_config_path(&app).await?;
+    let read_path = if config_path.exists() {
+        config_path
+    } else {
+        let legacy_path = config_path.with_file_name(LEGACY_CONFIG_FILE_NAME);
+        if !legacy_path.exists() {
+            return Ok(serde_json::json!({}));
+        }
+        legacy_path
+    };
 
-    if !config_path.exists() {
-        return Ok(serde_json::json!({}));
-    }
-
-    let content = tokio::fs::read_to_string(&config_path)
+    let content = tokio::fs::read_to_string(&read_path)
         .await
         .map_err(|e| format!("读取配置文件失败: {e}"))?;
 

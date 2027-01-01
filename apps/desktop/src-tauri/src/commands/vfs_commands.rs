@@ -2,12 +2,12 @@
 
 use std::path::{Path, PathBuf};
 
-use explorasa_archive::{
+use goofy_archive::{
     append_named_to_archive, append_to_archive, create_backend_for_format, detect_format,
     open_backend, ArchiveEntry, ArchiveFormat, ArchiveReader, ArchiveWriter,
 };
-use explorasa_core_ops::FileOpType;
-use explorasa_vfs::{
+use goofy_core_ops::FileOpType;
+use goofy_vfs::{
     capabilities, list as vfs_list, parse_path, plan_operation,
     OperationPlan, VfsCaps, VfsEntry, VfsOperation, VfsPath, REMOTE_PREFIX,
 };
@@ -107,15 +107,7 @@ impl From<VfsCaps> for VfsCapsDto {
 }
 
 fn format_label(fmt: ArchiveFormat) -> &'static str {
-    match fmt {
-        ArchiveFormat::Zip => "zip",
-        ArchiveFormat::TarGz => "tar.gz",
-        ArchiveFormat::TarBz2 => "tar.bz2",
-        ArchiveFormat::TarXz => "tar.xz",
-        ArchiveFormat::Tar => "tar",
-        ArchiveFormat::SevenZ => "7z",
-        ArchiveFormat::Rar => "rar",
-    }
+    fmt.label()
 }
 
 pub fn operation_plan_to_dto(plan: OperationPlan) -> OperationPlanDto {
@@ -405,7 +397,7 @@ fn dispatch_compress(
         return Err("不支持的压缩格式".to_string());
     }
     if dest_archive.exists() {
-        if let Ok(existing) = explorasa_archive::detect_format(dest_archive) {
+        if let Ok(existing) = goofy_archive::detect_format(dest_archive) {
             if !existing.supports_append() {
                 return Err("不能向只读归档文件追加内容（7z/rar 请新建归档）".to_string());
             }
@@ -485,7 +477,7 @@ pub fn execute_vfs_operation(plan: OperationPlanDto) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use explorasa_archive::create_zip;
+    use goofy_archive::create_zip;
     use tempfile::TempDir;
 
     #[test]

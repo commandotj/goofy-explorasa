@@ -6,13 +6,13 @@
 
 ```bash
 cd apps/desktop
-pnpm exec tauri signer generate -w ~/.tauri/explorasa.key -p "" -f --ci
+pnpm exec tauri signer generate -w ~/.tauri/goofy.key -p "" -f --ci
 ```
 
 | 文件 | 用途 |
 |------|------|
-| `~/.tauri/explorasa.key` | **私钥** → GitHub Secret `TAURI_SIGNING_PRIVATE_KEY`（全文） |
-| `~/.tauri/explorasa.key.pub` | **公钥** → `src-tauri/tauri.conf.json` → `plugins.updater.pubkey` |
+| `~/.tauri/goofy.key` | **私钥** → GitHub Secret `TAURI_SIGNING_PRIVATE_KEY`（全文） |
+| `~/.tauri/goofy.key.pub` | **公钥** → `src-tauri/tauri.conf.json` → `plugins.updater.pubkey` |
 
 > 私钥丢失则已安装用户无法验证后续更新。请离线备份。
 
@@ -47,9 +47,9 @@ git push origin v2.2.0
 ## 本地签名构建（可选）
 
 ```bash
-export TAURI_SIGNING_PRIVATE_KEY="$(cat ~/.tauri/explorasa.key)"
+export TAURI_SIGNING_PRIVATE_KEY="$(cat ~/.tauri/goofy.key)"
 export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
-pnpm --filter @explorasa/desktop run tauri:build
+pnpm --filter @goofy/desktop run tauri:build
 ```
 
 产物含 `.sig` 与 updater bundle（macOS `.app.tar.gz`、Linux `.AppImage`）。

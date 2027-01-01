@@ -12,13 +12,14 @@ import { requestFilePaneDropCommit } from "./filePaneDropBridge";
 import {
   SHIFT_MODIFIER_KEY,
   dropModifierSourceFromEvent,
+  hasShiftModifier,
   isShiftHeldAtDrop,
   type DropModifierSource,
 } from "./filePaneDropModifiers";
 
 const FILE_PANE_0_TEST_ID = "file-pane-0";
 const FILE_PANE_1_TEST_ID = "file-pane-1";
-const FILE_PANE_DRAG_HOVER_EVENT = "explorasa:file-pane-drag-hover";
+const FILE_PANE_DRAG_HOVER_EVENT = "goofy:file-pane-drag-hover";
 const DRAG_SESSION_CLEANUP_MS = 500;
 /** dragend 兜底须晚于 drop + mouseup */
 const DRAGEND_COMMIT_DEFER_MS = 50;
@@ -28,6 +29,8 @@ let pointerReleaseTrackersInstalled = false;
 let pendingDropTargetPane: 0 | 1 | null = null;
 /** 本趟拖放 mouseup/pointerup 时 Shift（仅 drop 提交用） */
 let pointerReleaseShiftHeld = false;
+/** dragover / 拖拽中键盘 Shift 状态（Tauri drag-loop 吞 mouseup 时兜底） */
+let dragOverShiftHeld = false;
 let dropHandled = false;
 let dragEndCommitTimer: any = null;
 let dragEndCleanupTimer: any = null;
@@ -58,7 +61,18 @@ function readPointerReleaseShift(event: DropModifierSource): void {
 }
 
 function resolveMoveOnDrop(event?: DropModifierSource): boolean {
-  return isShiftHeldAtDrop(event, pointerReleaseShiftHeld);
+  return isShiftHeldAtDrop(
+    event,
+    pointerReleaseShiftHeld || dragOverShiftHeld,
+  );
+}
+
+export function recordFilePaneDragOverModifiers(
+  event?: DropModifierSource & { nativeEvent?: DropModifierSource },
+): boolean {
+  const src = dropModifierSourceFromEvent(event ?? {});
+  dragOverShiftHeld = hasShiftModifier(src);
+  return isShiftHeldAtDrop(src, pointerReleaseShiftHeld || dragOverShiftHeld);
 }
 
 export function resolveFilePaneDropShiftKey(
@@ -72,11 +86,28 @@ function onPointerReleaseDuringDrag(event: MouseEvent): void {
   readPointerReleaseShift(event);
 }
 
+function onKeyDownDuringDrag(event: KeyboardEvent): void {
+  if (!getActiveFilePaneDragPayload()) return;
+  if (event.key === SHIFT_MODIFIER_KEY || hasShiftModifier(event)) {
+    dragOverShiftHeld = true;
+  }
+}
+
+function onKeyUpDuringDrag(event: KeyboardEvent): void {
+  if (!getActiveFilePaneDragPayload()) return;
+  if (event.key === SHIFT_MODIFIER_KEY) {
+    dragOverShiftHeld = false;
+    pointerReleaseShiftHeld = false;
+  }
+}
+
 function ensurePointerReleaseTrackers(): void {
   if (pointerReleaseTrackersInstalled) return;
   pointerReleaseTrackersInstalled = true;
   window.addEventListener("mouseup", onPointerReleaseDuringDrag, true);
   window.addEventListener("pointerup", onPointerReleaseDuringDrag, true);
+  window.addEventListener("keydown", onKeyDownDuringDrag, true);
+  window.addEventListener("keyup", onKeyUpDuringDrag, true);
 }
 
 function tryCommitDropAt(
@@ -216,9 +247,14 @@ export function handleFilePaneDropEvent(
   event.preventDefault();
   event.stopPropagation();
 
+  const modSrc = dropModifierSourceFromEvent(event);
+  if (hasShiftModifier(modSrc)) {
+    pointerReleaseShiftHeld = true;
+  }
+
   scheduleTryCommitDropAt(
     paneIndex,
-    dropModifierSourceFromEvent(event),
+    modSrc,
     event.dataTransfer,
   );
   return true;
@@ -248,7 +284,7 @@ function onHtml5DragOver(event: DragEvent): void {
   if (!getActiveFilePaneDragPayload()) return;
 
   event.preventDefault();
-  const moveHint = isShiftHeldAtDrop(event, pointerReleaseShiftHeld);
+  const moveHint = recordFilePaneDragOverModifiers(event);
   if (event.dataTransfer) {
     event.dataTransfer.dropEffect = moveHint ? "move" : "copy";
   }
@@ -271,7 +307,11 @@ function onHtml5Drop(event: DragEvent): void {
 
   event.preventDefault();
   event.stopPropagation();
-  scheduleTryCommitDropAt(targetPane, event, event.dataTransfer);
+  const modSrc = dropModifierSourceFromEvent(event);
+  if (hasShiftModifier(modSrc)) {
+    pointerReleaseShiftHeld = true;
+  }
+  scheduleTryCommitDropAt(targetPane, modSrc, event.dataTransfer);
 }
 
 /** dragstart：不读 Shift，不拦拖放 */
@@ -279,6 +319,7 @@ function onHtml5DragStart(): void {
   cancelDragEndCleanup();
   dropHandled = false;
   pointerReleaseShiftHeld = false;
+  dragOverShiftHeld = false;
 }
 
 function onHtml5DragEnd(event: DragEvent): void {
@@ -300,6 +341,7 @@ function onHtml5DragEnd(event: DragEvent): void {
     dragEndCleanupTimer = null;
     pendingDropTargetPane = null;
     pointerReleaseShiftHeld = false;
+    dragOverShiftHeld = false;
     notifyDragHoverPane(null);
     if (!dropHandled) {
       clearActiveFilePaneDragSession();
@@ -323,6 +365,7 @@ export function resetFilePaneDropActionState(): void {
   cancelDragEndCleanup();
   pendingDropTargetPane = null;
   pointerReleaseShiftHeld = false;
+  dragOverShiftHeld = false;
   dropHandled = false;
   clearActiveFilePaneDragSession();
   notifyDragHoverPane(null);

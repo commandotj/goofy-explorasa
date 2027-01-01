@@ -1,5 +1,5 @@
 {
-  "name": "@explorasa/file-ops",
+  "name": "@goofy/file-ops",
   "version": "0.1.0",
   "description": "Pure file-operation utilities (paths, startup fallbacks) — no React/Tauri",
   "private": true,

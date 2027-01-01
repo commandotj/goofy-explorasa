@@ -1,7 +1,7 @@
 //! 原生菜单：id 与前端 `menuActions.ts` 的 MENU_ACTION 保持一致。
 //!
-//! macOS：根菜单栏只能放 Submenu；**第一个** submenu 并入应用菜单（Explorasa）。
-//! 文件操作必须出现在 **File** 子菜单（英文标题，系统才稳定显示）+ Explorasa 应用菜单内。
+//! macOS：根菜单栏只能放 Submenu；**第一个** submenu 并入应用菜单（Goofy）。
+//! 文件操作必须出现在 **File** 子菜单（英文标题，系统才稳定显示）+ Goofy 应用菜单内。
 
 use tauri::menu::{MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder};
 use tauri::{AppHandle, Emitter, Wry};
@@ -177,7 +177,7 @@ pub fn build_app_menu(app: &AppHandle<Wry>) -> Result<tauri::menu::Menu<Wry>, ta
     #[cfg(target_os = "macos")]
     let menu = {
         let app_file = build_file_menu_items_for_app_menu(app)?;
-        let app_submenu = SubmenuBuilder::new(app, "双域 · Explorasa")
+        let app_submenu = SubmenuBuilder::new(app, "Goofy")
             .about(None)
             .separator()
             .item(&app_file.new_tab)

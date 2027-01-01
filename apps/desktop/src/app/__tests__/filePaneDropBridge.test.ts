@@ -6,7 +6,7 @@ import {
 describe("filePaneDropBridge", () => {
   it("dispatches commit event with source pane for doCopy/doMove", () => {
     const handler = jest.fn();
-    window.addEventListener("explorasa:file-pane-drop-commit", handler);
+    window.addEventListener("goofy:file-pane-drop-commit", handler);
 
     requestFilePaneDropCommit({
       paths: ["/a/x.txt"],
@@ -23,7 +23,7 @@ describe("filePaneDropBridge", () => {
       kind: "copy",
     });
 
-    window.removeEventListener("explorasa:file-pane-drop-commit", handler);
+    window.removeEventListener("goofy:file-pane-drop-commit", handler);
   });
 
   it("applyFilePaneDropCommit routes copy to doCopy not doCopyTo", () => {

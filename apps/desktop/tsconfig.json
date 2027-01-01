@@ -22,10 +22,10 @@
     "baseUrl": "./",
     "paths": {
       "@/*": ["src/*"],
-      "@explorasa/file-ops": ["../../packages/file-ops/src/index.ts"],
-      "@explorasa/file-ops/*": ["../../packages/file-ops/src/*"],
-      "@explorasa/ui": ["../../packages/ui/src/index.ts"],
-      "@explorasa/ui/src/*": ["../../packages/ui/src/*"]
+      "@goofy/file-ops": ["../../packages/file-ops/src/index.ts"],
+      "@goofy/file-ops/*": ["../../packages/file-ops/src/*"],
+      "@goofy/ui": ["../../packages/ui/src/index.ts"],
+      "@goofy/ui/src/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src"],

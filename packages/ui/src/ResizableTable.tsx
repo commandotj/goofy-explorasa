@@ -180,6 +180,19 @@ export function ResizableTable<T extends object>({
         };
     }, []);
 
+    // RFC-034: 阻断 Shift 拖拽触发原生文本选区，保证 HTML5 dragstart 正常起拖
+    useEffect(() => {
+        const el = bodyRef.current;
+        if (!el || !rowDraggable) return;
+        const handleSelectStart = (e: Event) => {
+            e.preventDefault();
+        };
+        el.addEventListener("selectstart", handleSelectStart);
+        return () => {
+            el.removeEventListener("selectstart", handleSelectStart);
+        };
+    }, [rowDraggable]);
+
     return (
         <div className="w-full h-full min-w-0 flex flex-col">
             {/* Header 区域，固定高度，不滚动，无滚动条 */}
@@ -281,13 +294,13 @@ export function ResizableTable<T extends object>({
                             let rowCls = "tr flex ";
                             if (isCursorRow && isSelected) {
                                 rowCls +=
-                                    "bg-teal-200 dark:bg-teal-800/50 border-l-4 border-teal-500 dark:border-teal-400 font-semibold";
+                                    "bg-teal-200 dark:bg-teal-800/50 ring-1 ring-inset ring-teal-600 dark:ring-teal-300 font-semibold";
                             } else if (isCursorRow) {
                                 rowCls +=
-                                    "bg-teal-100/70 dark:bg-teal-900/40 border-l-4 border-teal-500 dark:border-teal-400";
+                                    "bg-teal-100/70 dark:bg-teal-900/40 ring-1 ring-inset ring-teal-600 dark:ring-teal-300";
                             } else if (isSelected) {
                                 rowCls +=
-                                    "bg-blue-100 dark:bg-blue-900/40 border-l-4 border-blue-400 dark:border-blue-500 font-semibold";
+                                    "bg-blue-100 dark:bg-blue-900/40 ring-1 ring-inset ring-blue-600 dark:ring-blue-400 font-semibold";
                             } else {
                                 rowCls +=
                                     "hover:bg-gray-50 dark:hover:bg-gray-800";
@@ -302,6 +315,11 @@ export function ResizableTable<T extends object>({
                                 data-row-index={idx}
                                 className={rowCls}
                                 draggable={rowDraggable}
+                                onMouseDown={(e) => {
+                                    if (rowDraggable && e.shiftKey) {
+                                        window.getSelection?.()?.removeAllRanges?.();
+                                    }
+                                }}
                                 onDragStart={(e) => onRowDragStart?.(idx, e)}
                                 onDragEnd={onRowDragEnd}
                                 onClick={() => onRowClick?.(idx)}

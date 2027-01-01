@@ -119,6 +119,8 @@ export async function e2eInvoke<T>(
       return mockPlanVfsOperation(args) as T;
     case "extract_archive":
       return undefined as T;
+    case "sync_current_dir_watches":
+      return undefined as T;
     default:
       return undefined as T;
   }

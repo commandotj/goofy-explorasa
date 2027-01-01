@@ -20,6 +20,7 @@ import {
   commitFilePaneDrop,
   ensureFilePaneHtml5DropListeners,
   handleFilePaneDropEvent,
+  recordFilePaneDragOverModifiers,
   resetFilePaneDropActionState,
   resolveFilePaneDropTarget,
   resolveFilePaneDropShiftKey,
@@ -292,6 +293,47 @@ describe("filePaneDrop regression", () => {
       window.dispatchEvent(new Event("dragstart", { bubbles: true }));
       seedDrag();
 
+      expect(handleFilePaneDropEvent(1, makeDropEvent(false))).toBe(true);
+      await new Promise((r) => setTimeout(r, 0));
+
+      expect(doCopy).toHaveBeenCalledWith(0, ["/src/a.txt"]);
+      expect(doMove).not.toHaveBeenCalled();
+
+      uninstall();
+      resetFilePaneDropActionState();
+    });
+
+    it("REGRESSION: dragover with Shift before stripped drop (no mouseup) → move", async () => {
+      const doCopy = jest.fn();
+      const doMove = jest.fn();
+      const uninstall = installAppDropCommitListener({ doCopy, doMove });
+
+      ensureFilePaneHtml5DropListeners();
+      window.dispatchEvent(new Event("dragstart", { bubbles: true }));
+      seedDrag();
+
+      expect(recordFilePaneDragOverModifiers({ shiftKey: true })).toBe(true);
+      expect(handleFilePaneDropEvent(1, makeDropEvent(false))).toBe(true);
+      await new Promise((r) => setTimeout(r, 0));
+
+      expect(doMove).toHaveBeenCalledWith(0, ["/src/a.txt"]);
+      expect(doCopy).not.toHaveBeenCalled();
+
+      uninstall();
+      resetFilePaneDropActionState();
+    });
+
+    it("REGRESSION: Shift released on later dragover before drop → copy", async () => {
+      const doCopy = jest.fn();
+      const doMove = jest.fn();
+      const uninstall = installAppDropCommitListener({ doCopy, doMove });
+
+      ensureFilePaneHtml5DropListeners();
+      window.dispatchEvent(new Event("dragstart", { bubbles: true }));
+      seedDrag();
+
+      expect(recordFilePaneDragOverModifiers({ shiftKey: true })).toBe(true);
+      expect(recordFilePaneDragOverModifiers({ shiftKey: false })).toBe(false);
       expect(handleFilePaneDropEvent(1, makeDropEvent(false))).toBe(true);
       await new Promise((r) => setTimeout(r, 0));
 

@@ -2,6 +2,7 @@ import "@testing-library/jest-dom";
 import React from "react";
 import { render, fireEvent } from "@testing-library/react";
 import { ResizableTable } from "../ResizableTable";
+import { ResizableTable as UiResizableTable } from "@goofy/ui/src/ResizableTable";
 import { ColumnDef } from "@tanstack/react-table";
 
 // Mock window.matchMedia for Ant Design Table
@@ -63,6 +64,51 @@ describe("ResizableTable - Drag Overlay", () => {
         const overlay = container.querySelector(".resize-overlay");
         if (overlay) {
             expect(overlay).toBeInTheDocument();
+        }
+    });
+
+    it("RFC-034: prevents selectstart and clears selection on shift+mousedown when rowDraggable is true", () => {
+        const removeAllRanges = jest.fn();
+        const originalGetSelection = window.getSelection;
+        Object.defineProperty(window, "getSelection", {
+            configurable: true,
+            value: jest.fn(() => ({ removeAllRanges })),
+        });
+
+        try {
+            const { container } = render(
+                <UiResizableTable
+                    columns={columns}
+                    dataSource={data}
+                    rowDraggable={true}
+                />
+            );
+
+            const row = container.querySelector('[data-row-index="0"]');
+            expect(row).toBeInTheDocument();
+
+            const selectStartEvent = new Event("selectstart", {
+                bubbles: true,
+                cancelable: true,
+            });
+            const notCancelled = row!.dispatchEvent(selectStartEvent);
+            expect(notCancelled).toBe(false);
+            expect(selectStartEvent.defaultPrevented).toBe(true);
+
+            const mouseDownEvent = new MouseEvent("mousedown", {
+                bubbles: true,
+                cancelable: true,
+                shiftKey: true,
+            });
+            const mouseDownNotCancelled = row!.dispatchEvent(mouseDownEvent);
+            expect(mouseDownNotCancelled).toBe(true);
+            expect(mouseDownEvent.defaultPrevented).toBe(false);
+            expect(removeAllRanges).toHaveBeenCalledTimes(1);
+        } finally {
+            Object.defineProperty(window, "getSelection", {
+                configurable: true,
+                value: originalGetSelection,
+            });
         }
     });
 });

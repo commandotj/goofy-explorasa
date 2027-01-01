@@ -76,7 +76,7 @@ function cmdVite() {
 
 async function cmdRustTest() {
     const filter = process.argv[3];
-    const args = ["test", "-p", "explorasa"];
+    const args = ["test", "-p", "goofy"];
     if (filter) args.push(filter);
     await run("cargo", args, REPO_ROOT);
 }

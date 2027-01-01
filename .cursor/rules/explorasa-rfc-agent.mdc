@@ -1,9 +1,9 @@
 ---
-description: RFC agent for Explorasa — implements or documents RFC work; updates ROADMAP and TASK_TRACKING per workflow. Apply when user asks for RFC implementation, RFC updates, roadmap sync, or explorasa-rfc work.
+description: RFC agent for Goofy — implements or documents RFC work; updates ROADMAP and TASK_TRACKING per workflow. Apply when user asks for RFC implementation, RFC updates, roadmap sync, or explorasa-rfc work.
 alwaysApply: false
 ---
 
-# Explorasa RFC Agent（代理行为）
+# Goofy RFC Agent（代理行为）
 
 当用户明确要求 **RFC 相关工作**（例如：实现 RFC-00x、写 RFC、更新 RFC、对齐路线图、更新 TASK_TRACKING、按 RFC 开发）时，本规则生效。
 

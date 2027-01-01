@@ -4,20 +4,20 @@
  */
 
 :root {
-    /* Solarized Dark 回退（与 DARK_THEME 一致；ThemeSwitcher 加载后会覆盖） */
-    --color-bg-primary: #002b36;
-    --color-bg-secondary: #073642;
-    --color-bg-panel: #073642;
-    --color-text-primary: #839496;
-    --color-text-secondary: #657b83;
-    --color-border: #586e75;
-    --color-accent: #2aa198;
-    --color-accent-hover: #268bd2;
-    --color-selection: #073642;
-    --color-scrollbar: #586e75;
-    --color-toolbar-bg: #073642;
-    --color-statusbar-bg: #073642;
-    --color-titlebar-text: #93a1a1;
+    /* 与 Goofy Forest 一致；ThemeSwitcher 加载后会覆盖。 */
+    --color-bg-primary: #1c2822;
+    --color-bg-secondary: #26372d;
+    --color-bg-panel: #2b3d32;
+    --color-text-primary: #f0e8d6;
+    --color-text-secondary: #c0c6b8;
+    --color-border: #536557;
+    --color-accent: #f0a15b;
+    --color-accent-hover: #ffc27b;
+    --color-selection: #405a43;
+    --color-scrollbar: #738375;
+    --color-toolbar-bg: #1a3127;
+    --color-statusbar-bg: #23362b;
+    --color-titlebar-text: #f0e8d6;
 }
 
 .surface-app {

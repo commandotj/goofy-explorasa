@@ -1,4 +1,4 @@
-# Explorasa — Agent 与技能说明
+# Goofy — Agent 与技能说明
 
 ## 仓库边界
 
@@ -12,8 +12,8 @@
 
 ## 测试入口
 
-- 桌面 Jest：`pnpm --filter @explorasa/desktop test`
-- Playwright（Web 夹具）：`pnpm --filter @explorasa/desktop e2e`
+- 桌面 Jest：`pnpm --filter @goofy/desktop test`
+- Playwright（Web 夹具）：`pnpm --filter @goofy/desktop e2e`
 - 说明与 Tauri 真壳 E2E 约定：根目录 **`README.md`** / **`README.en.md`**（RFC-013）
 
 ## Agent 自主调试（勿推给用户）
@@ -22,22 +22,22 @@
 
 | 命令 | 用途 |
 |------|------|
-| `pnpm --filter @explorasa/desktop run agent:debug health` | 探测 Vite `http://localhost:1422`（Tauri/日常 dev） |
-| `pnpm --filter @explorasa/desktop e2e` | Playwright mock Vite **`http://localhost:4176`**（与 1422 隔离，见 `ws/prj/port.md`） |
-| `pnpm --filter @explorasa/desktop run agent:debug rust-test` | Rust `cargo test` |
-| `pnpm --filter @explorasa/desktop run agent:debug e2e-smoke` | Playwright 冒烟（自动起 Vite） |
-| `pnpm --filter @explorasa/desktop run e2e:tauri` | RFC-023：Rust 文件操作回归 + Playwright parity |
+| `pnpm --filter @goofy/desktop run agent:debug health` | 探测 Vite `http://localhost:1422`（Tauri/日常 dev） |
+| `pnpm --filter @goofy/desktop e2e` | Playwright mock Vite **`http://localhost:4176`**（与 1422 隔离，见 `ws/prj/port.md`） |
+| `pnpm --filter @goofy/desktop run agent:debug rust-test` | Rust `cargo test` |
+| `pnpm --filter @goofy/desktop run agent:debug e2e-smoke` | Playwright 冒烟（自动起 Vite） |
+| `pnpm --filter @goofy/desktop run e2e:tauri` | RFC-023：Rust 文件操作回归 + Playwright parity |
 | `RUST_BACKTRACE=1 pnpm desktop` | 完整 Tauri 壳 + 栈追踪（Shell 后台） |
 
-前端 UI：后台 `pnpm --filter @explorasa/desktop dev` → Playwright / Chrome DevTools MCP 打开 dev URL。  
+前端 UI：后台 `pnpm --filter @goofy/desktop dev` → Playwright / Chrome DevTools MCP 打开 dev URL。  
 用户 IDE 断点：`.vscode/launch.json`（仅用户明确要求时用）。
 
 ## RFC 工作流 Skill
 
 - **管理 / 接话（优先）**：`.cursor/skills/explorasa-rfc-management/SKILL.md`  
-  - 用户意图 → 动作顺序；**进度以 `.spec/ROADMAP.md` 为唯一权威**；进行中规格在 `.spec/rfc/NNN-*.md`，**已结案**在 `.spec/rfc/completed/`；`TASK_TRACKING` 冲刺台账。
+  - 用户意图 → 动作顺序；**进度以 `.spec/ROADMAP.md` 为唯一权威**；进行中规格在 `.spec/rfc/NNNN-*.md`（4 位 RFC ID），**已结案**在 `.spec/rfc/completed/`；`TASK_TRACKING` 冲刺台账。
 - **规范细则**：`.cursor/skills/explorasa-rfc-workflow/SKILL.md`  
-  1. **新建 / 更新 RFC**（`docs/rfc/NNN-*.md`，与 **`ROADMAP.md`** 编号/阶段一致；细则见 **`explorasa-rfc-workflow`** 正文）
+  1. **新建 / 更新 RFC**（`.spec/rfc/NNNN-*.md`，与 **`ROADMAP.md`** 编号/阶段一致；细则见 **`explorasa-rfc-workflow`** 正文）
   2. **何时更新 `ROADMAP.md`**：开工、完工、取消、新增 RFC 时同步进度表
   3. **何时更新 `TASK_TRACKING.md`**：开工时建检查清单，推进时勾选，完工时标 ✅
 

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const DROP_COMMIT_EVENT = "explorasa:file-pane-drop-commit";
+const DROP_COMMIT_EVENT = "goofy:file-pane-drop-commit";
 
 type E2eInvokeRecord = { cmd: string; args?: Record<string, unknown> };
 

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-31T18:29:36Z",
+  "title": "Design System: Goofy",
+  "extensions": {
+    "colorMeta": {
+      "light-surface-primary": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": [
+          "oklch(15% 0.011 89.7)",
+          "oklch(25% 0.011 89.7)",
+          "oklch(35% 0.011 89.7)",
+          "oklch(45% 0.011 89.7)",
+          "oklch(55% 0.011 89.7)",
+          "oklch(65% 0.011 89.7)",
+          "oklch(80% 0.011 89.7)",
+          "oklch(95% 0.011 89.7)"
+        ]
+      },
+      "light-surface-secondary": {
+        "role": "neutral",
+        "displayName": "Sand Paper",
+        "tonalRamp": [
+          "oklch(15% 0.021 85.9)",
+          "oklch(25% 0.021 85.9)",
+          "oklch(35% 0.021 85.9)",
+          "oklch(45% 0.021 85.9)",
+          "oklch(55% 0.021 85.9)",
+          "oklch(65% 0.021 85.9)",
+          "oklch(80% 0.021 85.9)",
+          "oklch(95% 0.021 85.9)"
+        ]
+      },
+      "light-surface-panel": {
+        "role": "neutral",
+        "displayName": "Paper Panel",
+        "tonalRamp": [
+          "oklch(15% 0.026 84.6)",
+          "oklch(25% 0.026 84.6)",
+          "oklch(35% 0.026 84.6)",
+          "oklch(45% 0.026 84.6)",
+          "oklch(55% 0.026 84.6)",
+          "oklch(65% 0.026 84.6)",
+          "oklch(80% 0.026 84.6)",
+          "oklch(95% 0.026 84.6)"
+        ]
+      },
+      "light-text-primary": {
+        "role": "neutral",
+        "displayName": "Paper-theme Ink",
+        "tonalRamp": [
+          "oklch(15% 0.009 124.8)",
+          "oklch(25% 0.009 124.8)",
+          "oklch(35% 0.009 124.8)",
+          "oklch(45% 0.009 124.8)",
+          "oklch(55% 0.009 124.8)",
+          "oklch(65% 0.009 124.8)",
+          "oklch(80% 0.009 124.8)",
+          "oklch(95% 0.009 124.8)"
+        ]
+      },
+      "light-text-secondary": {
+        "role": "neutral",
+        "displayName": "Paper-theme Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.017 124.9)",
+          "oklch(25% 0.017 124.9)",
+          "oklch(35% 0.017 124.9)",
+          "oklch(45% 0.017 124.9)",
+          "oklch(55% 0.017 124.9)",
+          "oklch(65% 0.017 124.9)",
+          "oklch(80% 0.017 124.9)",
+          "oklch(95% 0.017 124.9)"
+        ]
+      },
+      "light-border": {
+        "role": "neutral",
+        "displayName": "Paper-theme Divider",
+        "tonalRamp": [
+          "oklch(15% 0.027 86.9)",
+          "oklch(25% 0.027 86.9)",
+          "oklch(35% 0.027 86.9)",
+          "oklch(45% 0.027 86.9)",
+          "oklch(55% 0.027 86.9)",
+          "oklch(65% 0.027 86.9)",
+          "oklch(80% 0.027 86.9)",
+          "oklch(95% 0.027 86.9)"
+        ]
+      },
+      "light-accent": {
+        "role": "primary",
+        "displayName": "Paper-theme Burnt Orange",
+        "tonalRamp": [
+          "oklch(15% 0.141 43.7)",
+          "oklch(25% 0.141 43.7)",
+          "oklch(35% 0.141 43.7)",
+          "oklch(45% 0.141 43.7)",
+          "oklch(55% 0.141 43.7)",
+          "oklch(65% 0.141 43.7)",
+          "oklch(80% 0.141 43.7)",
+          "oklch(95% 0.141 43.7)"
+        ]
+      },
+      "light-accent-hover": {
+        "role": "primary",
+        "displayName": "Paper-theme Deep Orange",
+        "tonalRamp": [
+          "oklch(15% 0.119 43.7)",
+          "oklch(25% 0.119 43.7)",
+          "oklch(35% 0.119 43.7)",
+          "oklch(45% 0.119 43.7)",
+          "oklch(55% 0.119 43.7)",
+          "oklch(65% 0.119 43.7)",
+          "oklch(80% 0.119 43.7)",
+          "oklch(95% 0.119 43.7)"
+        ]
+      },
+      "light-selection": {
+        "role": "neutral",
+        "displayName": "Paper-theme Soft Green Selection",
+        "tonalRamp": [
+          "oklch(15% 0.032 130.6)",
+          "oklch(25% 0.032 130.6)",
+          "oklch(35% 0.032 130.6)",
+          "oklch(45% 0.032 130.6)",
+          "oklch(55% 0.032 130.6)",
+          "oklch(65% 0.032 130.6)",
+          "oklch(80% 0.032 130.6)",
+          "oklch(95% 0.032 130.6)"
+        ]
+      },
+      "light-scrollbar": {
+        "role": "neutral",
+        "displayName": "Paper-theme Scrollbar",
+        "tonalRamp": [
+          "oklch(15% 0.025 84.6)",
+          "oklch(25% 0.025 84.6)",
+          "oklch(35% 0.025 84.6)",
+          "oklch(45% 0.025 84.6)",
+          "oklch(55% 0.025 84.6)",
+          "oklch(65% 0.025 84.6)",
+          "oklch(80% 0.025 84.6)",
+          "oklch(95% 0.025 84.6)"
+        ]
+      },
+      "light-toolbar": {
+        "role": "secondary",
+        "displayName": "Forest Toolbar",
+        "tonalRamp": [
+          "oklch(15% 0.050 162.8)",
+          "oklch(25% 0.050 162.8)",
+          "oklch(35% 0.050 162.8)",
+          "oklch(45% 0.050 162.8)",
+          "oklch(55% 0.050 162.8)",
+          "oklch(65% 0.050 162.8)",
+          "oklch(80% 0.050 162.8)",
+          "oklch(95% 0.050 162.8)"
+        ]
+      },
+      "light-statusbar": {
+        "role": "neutral",
+        "displayName": "Paper-theme Status Bar",
+        "tonalRamp": [
+          "oklch(15% 0.025 83.4)",
+          "oklch(25% 0.025 83.4)",
+          "oklch(35% 0.025 83.4)",
+          "oklch(45% 0.025 83.4)",
+          "oklch(55% 0.025 83.4)",
+          "oklch(65% 0.025 83.4)",
+          "oklch(80% 0.025 83.4)",
+          "oklch(95% 0.025 83.4)"
+        ]
+      },
+      "dark-surface-primary": {
+        "role": "neutral",
+        "displayName": "Forest Night",
+        "tonalRamp": [
+          "oklch(15% 0.020 163.0)",
+          "oklch(25% 0.020 163.0)",
+          "oklch(35% 0.020 163.0)",
+          "oklch(45% 0.020 163.0)",
+          "oklch(55% 0.020 163.0)",
+          "oklch(65% 0.020 163.0)",
+          "oklch(80% 0.020 163.0)",
+          "oklch(95% 0.020 163.0)"
+        ]
+      },
+      "dark-surface-secondary": {
+        "role": "neutral",
+        "displayName": "Deep Forest Surface",
+        "tonalRamp": [
+          "oklch(15% 0.029 158.5)",
+          "oklch(25% 0.029 158.5)",
+          "oklch(35% 0.029 158.5)",
+          "oklch(45% 0.029 158.5)",
+          "oklch(55% 0.029 158.5)",
+          "oklch(65% 0.029 158.5)",
+          "oklch(80% 0.029 158.5)",
+          "oklch(95% 0.029 158.5)"
+        ]
+      },
+      "dark-surface-panel": {
+        "role": "neutral",
+        "displayName": "Forest Panel",
+        "tonalRamp": [
+          "oklch(15% 0.030 157.5)",
+          "oklch(25% 0.030 157.5)",
+          "oklch(35% 0.030 157.5)",
+          "oklch(45% 0.030 157.5)",
+          "oklch(55% 0.030 157.5)",
+          "oklch(65% 0.030 157.5)",
+          "oklch(80% 0.030 157.5)",
+          "oklch(95% 0.030 157.5)"
+        ]
+      },
+      "dark-text-primary": {
+        "role": "neutral",
+        "displayName": "Dark-theme Pale Text",
+        "tonalRamp": [
+          "oklch(15% 0.025 86.9)",
+          "oklch(25% 0.025 86.9)",
+          "oklch(35% 0.025 86.9)",
+          "oklch(45% 0.025 86.9)",
+          "oklch(55% 0.025 86.9)",
+          "oklch(65% 0.025 86.9)",
+          "oklch(80% 0.025 86.9)",
+          "oklch(95% 0.025 86.9)"
+        ]
+      },
+      "dark-text-secondary": {
+        "role": "neutral",
+        "displayName": "Dark-theme Muted Text",
+        "tonalRamp": [
+          "oklch(15% 0.020 125.9)",
+          "oklch(25% 0.020 125.9)",
+          "oklch(35% 0.020 125.9)",
+          "oklch(45% 0.020 125.9)",
+          "oklch(55% 0.020 125.9)",
+          "oklch(65% 0.020 125.9)",
+          "oklch(80% 0.020 125.9)",
+          "oklch(95% 0.020 125.9)"
+        ]
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Forest Divider",
+        "tonalRamp": [
+          "oklch(15% 0.031 151.8)",
+          "oklch(25% 0.031 151.8)",
+          "oklch(35% 0.031 151.8)",
+          "oklch(45% 0.031 151.8)",
+          "oklch(55% 0.031 151.8)",
+          "oklch(65% 0.031 151.8)",
+          "oklch(80% 0.031 151.8)",
+          "oklch(95% 0.031 151.8)"
+        ]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Forest-theme Soft Orange",
+        "tonalRamp": [
+          "oklch(15% 0.128 60.7)",
+          "oklch(25% 0.128 60.7)",
+          "oklch(35% 0.128 60.7)",
+          "oklch(45% 0.128 60.7)",
+          "oklch(55% 0.128 60.7)",
+          "oklch(65% 0.128 60.7)",
+          "oklch(80% 0.128 60.7)",
+          "oklch(95% 0.128 60.7)"
+        ]
+      },
+      "dark-accent-hover": {
+        "role": "primary",
+        "displayName": "Forest-theme Light Orange",
+        "tonalRamp": [
+          "oklch(15% 0.113 69.6)",
+          "oklch(25% 0.113 69.6)",
+          "oklch(35% 0.113 69.6)",
+          "oklch(45% 0.113 69.6)",
+          "oklch(55% 0.113 69.6)",
+          "oklch(65% 0.113 69.6)",
+          "oklch(80% 0.113 69.6)",
+          "oklch(95% 0.113 69.6)"
+        ]
+      },
+      "dark-selection": {
+        "role": "neutral",
+        "displayName": "Forest Selection",
+        "tonalRamp": [
+          "oklch(15% 0.049 147.7)",
+          "oklch(25% 0.049 147.7)",
+          "oklch(35% 0.049 147.7)",
+          "oklch(45% 0.049 147.7)",
+          "oklch(55% 0.049 147.7)",
+          "oklch(65% 0.049 147.7)",
+          "oklch(80% 0.049 147.7)",
+          "oklch(95% 0.049 147.7)"
+        ]
+      },
+      "dark-scrollbar": {
+        "role": "neutral",
+        "displayName": "Forest Scrollbar",
+        "tonalRamp": [
+          "oklch(15% 0.028 148.8)",
+          "oklch(25% 0.028 148.8)",
+          "oklch(35% 0.028 148.8)",
+          "oklch(45% 0.028 148.8)",
+          "oklch(55% 0.028 148.8)",
+          "oklch(65% 0.028 148.8)",
+          "oklch(80% 0.028 148.8)",
+          "oklch(95% 0.028 148.8)"
+        ]
+      },
+      "dark-toolbar": {
+        "role": "secondary",
+        "displayName": "Deep Forest Toolbar",
+        "tonalRamp": [
+          "oklch(15% 0.035 164.7)",
+          "oklch(25% 0.035 164.7)",
+          "oklch(35% 0.035 164.7)",
+          "oklch(45% 0.035 164.7)",
+          "oklch(55% 0.035 164.7)",
+          "oklch(65% 0.035 164.7)",
+          "oklch(80% 0.035 164.7)",
+          "oklch(95% 0.035 164.7)"
+        ]
+      },
+      "dark-statusbar": {
+        "role": "neutral",
+        "displayName": "Forest Status Bar",
+        "tonalRamp": [
+          "oklch(15% 0.032 158.5)",
+          "oklch(25% 0.032 158.5)",
+          "oklch(35% 0.032 158.5)",
+          "oklch(45% 0.032 158.5)",
+          "oklch(55% 0.032 158.5)",
+          "oklch(65% 0.032 158.5)",
+          "oklch(80% 0.032 158.5)",
+          "oklch(95% 0.032 158.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Neutral system-sans text for file rows and the general interface."
+      },
+      "label": {
+        "displayName": "Compact Label",
+        "purpose": "Small supporting labels and compact controls."
+      },
+      "mono": {
+        "displayName": "Command Mono",
+        "purpose": "Fixed-width command and path-oriented text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-shadow",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Floating menus and compact overlays."
+      },
+      {
+        "name": "dialog-shadow",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Raised dialogs and large transient surfaces."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Compact control color transitions."
+      },
+      {
+        "name": "column-resize-transition",
+        "value": "width 200ms ease",
+        "purpose": "Column header width change when it is not being dragged."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Accent Command Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact theme-aware action used to submit the command bar.",
+      "html": "<button class=\"ds-command-action\" type=\"button\">Execute</button>",
+      "css": ".ds-command-action { background: var(--color-accent); color: var(--color-bg-primary); border: 0; border-radius: 4px; padding: 2px 8px; font: 400 11px/1.5 \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-command-action:hover { background: var(--color-accent-hover); } .ds-command-action:disabled { cursor: not-allowed; opacity: 0.4; } .ds-command-action:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Command Input",
+      "kind": "input",
+      "refersTo": "input-command",
+      "description": "Compact monospace field for entering a file command.",
+      "html": "<input class=\"ds-command-input\" aria-label=\"Command\" placeholder=\"Enter command…\">",
+      "css": ".ds-command-input { width: 100%; min-width: 0; background: var(--color-bg-primary); color: var(--color-text-primary); border: 1px solid var(--color-border); border-radius: 4px; padding: 2px 8px; font: 400 12px/16px ui-monospace, SFMono-Regular, Menlo, monospace; } .ds-command-input::placeholder { color: var(--color-text-secondary); } .ds-command-input:focus { outline: none; border-color: var(--color-accent); } .ds-command-input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Pane Path Strip",
+      "kind": "nav",
+      "refersTo": "surface-panel",
+      "description": "Compact breadcrumb strip that identifies the active directory in a pane.",
+      "html": "<nav class=\"ds-path-strip\" aria-label=\"Current directory\"><span>home</span><span aria-hidden=\"true\">/</span><span>Documents</span></nav>",
+      "css": ".ds-path-strip { display: flex; align-items: center; gap: 4px; height: 32px; flex: 0 0 auto; padding: 0 16px; overflow: hidden; background: var(--color-bg-panel); border-bottom: 1px solid var(--color-border); color: #6b7280; font: 400 14px/1.5 \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif; white-space: nowrap; } .ds-path-strip a { max-width: 120px; overflow: hidden; color: #1d4ed8; text-overflow: ellipsis; } .ds-path-strip a:hover { text-decoration: underline; } .ds-path-strip [aria-hidden=true] { color: #9ca3af; } :host-context(.dark) .ds-path-strip { color: #d1d5db; } :host-context(.dark) .ds-path-strip a { color: #60a5fa; } :host-context(.dark) .ds-path-strip [aria-hidden=true] { color: #4b5563; } .ds-path-strip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "File Table Header",
+      "kind": "custom",
+      "refersTo": "file-table-header",
+      "description": "Fixed-height, sortable column headings above each pane's dense file list.",
+      "html": "<div class=\"ds-table-header\" role=\"row\"><span role=\"columnheader\">Name</span><span role=\"columnheader\">Size</span><span role=\"columnheader\">Modified</span><span role=\"columnheader\">Type</span></div>",
+      "css": ".ds-table-header { display: flex; align-items: center; height: 48px; min-height: 48px; overflow: hidden; font: 600 16px/1.5 \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif; } .ds-table-header [role=columnheader] { flex: 0 0 auto; overflow: hidden; padding: 8px; color: #1f2937; border-bottom: 1px solid #e5e7eb; white-space: nowrap; text-overflow: ellipsis; } :host-context(.dark) .ds-table-header [role=columnheader] { color: #f3f4f6; border-color: #374151; } .ds-table-header [role=columnheader]:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }"
+    },
+    {
+      "name": "Pane Status Strip",
+      "kind": "custom",
+      "refersTo": "surface-statusbar",
+      "description": "Per-pane count and selection summary anchored below the file list.",
+      "html": "<div class=\"ds-pane-status\" role=\"status\">20 items, 0 selected</div>",
+      "css": ".ds-pane-status { display: flex; align-items: center; height: 28px; flex: 0 0 auto; padding: 4px 16px; background: var(--color-statusbar-bg); color: var(--color-text-secondary); border-top: 1px solid var(--color-border); font: 400 12px/1 \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Two-Pane Flight Deck",
+    "overview": "Goofy gives personal power users two persistent directory panes for inspecting, comparing, and operating on files. Its visual language is a compact desktop work surface: forest-toned chrome surrounds dense file tables, while narrow dividers and column headers keep metadata easy to scan. The high-flying dog is the product signature, carried by the approved app mark and title area rather than repeated through file content.\n\nThe built shell has dark Forest and light Paper theme tokens, a configurable file-table layout, and compact local date and time values. Some table backgrounds and selection states still use generic Tailwind colors instead of the shell theme variables, so those states are documented as implementation details rather than a normalized palette rule. Character cues stay outside filenames, metadata, selection state, and operation feedback. The current review images show a 20-row browser mock with archive icons and short local timestamps; they are mock captures, not evidence of native Tauri shell rendering or native title-bar behavior.",
+    "keyCharacteristics": [
+      "Keep both directory panes visible as the core working surface.",
+      "Use forest and paper theme tokens to distinguish shell, panel, and status-bar surfaces.",
+      "Keep file names and metadata dense, plain, and legible.",
+      "Use the approved Goofy dog mark as the product cue; leave file rows and operation feedback literal."
+    ],
+    "rules": [
+      {
+        "name": "The Quiet Accent Rule",
+        "body": "Keep the orange accent on actions, links, and keyboard focus; use the forest palette for stable shell surfaces and keep file-type colors semantically separate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pane-First Rule",
+        "body": "Preserve the two-pane file workflow and keep file metadata readable before adding identity decoration or extra display chrome.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do keep the two file panes and their independent metadata columns legible.",
+      "Do use the active theme's surface variables for app chrome, pane headers, and command fields.",
+      "Do keep the 2px keyboard-focus outline visible.",
+      "Do reserve the dog mark for product identity and keep file metadata literal."
+    ],
+    "donts": [
+      "Don't let character cues enter file names, metadata, selection state, or operation feedback.",
+      "Don't use file-type colors as substitutes for the forest-and-orange brand palette.",
+      "Don't describe browser mock captures as native Tauri shell evidence."
+    ]
+  }
+}

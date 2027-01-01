@@ -9,7 +9,7 @@ test("file-pane command bridge opens create-dir dialog", async ({ page }) => {
 
   await page.evaluate(() => {
     window.dispatchEvent(
-      new CustomEvent("explorasa:file-pane-command", {
+      new CustomEvent("goofy:file-pane-command", {
         detail: { paneIndex: 0, command: "create-dir", useTrash: true },
       })
     );
@@ -35,7 +35,7 @@ test("file-pane command bridge opens delete confirm when row selected", async ({
 
   await page.evaluate(() => {
     window.dispatchEvent(
-      new CustomEvent("explorasa:file-pane-command", {
+      new CustomEvent("goofy:file-pane-command", {
         detail: { paneIndex: 0, command: "delete", useTrash: true },
       })
     );

@@ -129,10 +129,10 @@ jest.mock("../../api/remote-bridge", () => ({
 }));
 
 /**
- * 避免加载 @explorasa/ui 入口（含 class 组件 SplitterLayout）在 Jest 下触发 React 双实例问题；
+ * 避免加载 @goofy/ui 入口（含 class 组件 SplitterLayout）在 Jest 下触发 React 双实例问题；
  * ResizableTable 与 path 工具从源码直接引入，与测试环境共用同一套 React。
  */
-jest.mock("@explorasa/ui", () => {
+jest.mock("@goofy/ui", () => {
     const pathModule = jest.requireActual(
         "../../../../../packages/ui/src/path.ts"
     );
@@ -407,5 +407,33 @@ describe("FilePane", () => {
         fireEvent.click(selectAll);
         expect(rowCheckbox1).not.toBeChecked();
         expect(rowCheckbox2).not.toBeChecked();
+    });
+
+    it("clears selection after items are deleted", async () => {
+        const ui = () => (
+            <Provider store={store}>
+                <FilePane paneIndex={0} />
+            </Provider>
+        );
+        const { rerender } = await renderFilePane(ui());
+        fireEvent.click(screen.getAllByRole("checkbox")[1]);
+
+        // "Documents" deleted: the refreshed list shifts file.txt into row 0.
+        store = mockStore({
+            ...store.getState(),
+            tabs: {
+                ...store.getState().tabs,
+                panes: [
+                    {
+                        ...paneTabState,
+                        tabs: [{ ...paneTabState.tabs[0], entries: [paneEntries[1]] }],
+                    },
+                    store.getState().tabs.panes[1],
+                ],
+            },
+        });
+        rerender(ui());
+
+        expect(screen.getAllByRole("checkbox")[1]).not.toBeChecked();
     });
 });

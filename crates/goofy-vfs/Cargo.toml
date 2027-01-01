@@ -1,0 +1,13 @@
+[package]
+name = "goofy-vfs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+goofy-archive = { path = "../goofy-archive" }
+goofy-core-ops = { path = "../goofy-core-ops" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3"
+goofy-archive = { path = "../goofy-archive" }

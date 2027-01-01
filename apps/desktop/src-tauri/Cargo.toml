@@ -1,7 +1,7 @@
 [package]
-name = "explorasa"
+name = "goofy"
 version = "2.1.0"
-description = "Explorasa - another alternative to Total Commander"
+description = "Goofy dual-pane desktop file manager"
 authors = ["Albert Li <albert_lee@hotmail.com>"]
 license = "MIT"
 repository = ""
@@ -21,13 +21,13 @@ tauri-plugin-shell = "2"
 tauri-plugin-os = "2"
 tauri-plugin-single-instance = "2"
 tauri-plugin-dialog = "2"
-explorasa-core-ops = { path = "../../../crates/explorasa-core-ops" }
-explorasa-archive = { path = "../../../crates/explorasa-archive" }
-explorasa-vfs = { path = "../../../crates/explorasa-vfs" }
-explorasa-search = { path = "../../../crates/explorasa-search" }
-explorasa-sync = { path = "../../../crates/explorasa-sync" }
-explorasa-remote = { path = "../../../crates/explorasa-remote" }
-explorasa-rename = { path = "../../../crates/explorasa-rename" }
+goofy-core-ops = { path = "../../../crates/goofy-core-ops" }
+goofy-archive = { path = "../../../crates/goofy-archive" }
+goofy-vfs = { path = "../../../crates/goofy-vfs" }
+goofy-search = { path = "../../../crates/goofy-search" }
+goofy-sync = { path = "../../../crates/goofy-sync" }
+goofy-remote = { path = "../../../crates/goofy-remote" }
+goofy-rename = { path = "../../../crates/goofy-rename" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 log = "0.4"
@@ -50,6 +50,7 @@ sha2 = "0.10"
 suppaftp = { version = "6", features = ["native-tls"] }
 bzip2 = "0.5"
 xz2 = "0.1"
+notify = "7"
 ssh2 = "0.9"
 tempfile = "3"
 

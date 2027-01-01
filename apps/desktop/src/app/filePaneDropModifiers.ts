@@ -7,26 +7,32 @@ export const SHIFT_MODIFIER_KEY = "Shift";
 
 export type DropModifierSource = {
   shiftKey?: boolean;
-  getModifierState?: (key: string) => boolean;
+  getModifierState?: (key: "Shift") => boolean;
 };
+
+export function hasShiftModifier(event?: DropModifierSource): boolean {
+  if (!event) return false;
+  if (event.getModifierState?.(SHIFT_MODIFIER_KEY)) return true;
+  if (event.shiftKey) return true;
+  return false;
+}
 
 export function dropModifierSourceFromEvent(
   event: DropModifierSource & { nativeEvent?: DropModifierSource },
 ): DropModifierSource {
   const native = event.nativeEvent ?? event;
   return {
-    shiftKey: native.shiftKey,
-    getModifierState: (key) => native.getModifierState?.(key) ?? false,
+    shiftKey: Boolean(native.shiftKey || event.shiftKey),
+    getModifierState: (key) =>
+      Boolean(native.getModifierState?.(key) || event.getModifierState?.(key)),
   };
 }
 
-/** 放下瞬间是否按住 Shift（含 mouseup 兜底，Tauri drop.shiftKey 常假） */
+/** 放下瞬间是否按住 Shift（含 mouseup / dragover 兜底，Tauri drop.shiftKey 常假） */
 export function isShiftHeldAtDrop(
   event?: DropModifierSource,
-  pointerReleaseShiftHeld = false,
+  trackedShiftHeld = false,
 ): boolean {
-  if (pointerReleaseShiftHeld) return true;
-  if (event?.getModifierState?.(SHIFT_MODIFIER_KEY)) return true;
-  if (event?.shiftKey) return true;
-  return false;
+  if (trackedShiftHeld) return true;
+  return hasShiftModifier(event);
 }

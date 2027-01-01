@@ -1,12 +1,12 @@
 ---
 name: explorasa-layout-management
 description: >-
-  Explorasa desktop shell layout contract — custom title bar, AppShell hierarchy,
+  Goofy desktop shell layout contract — custom title bar, AppShell hierarchy,
   per-pane chrome, theme surface CSS vars. Use when changing App.tsx layout,
   title bar, DeviceBar placement, status bar, or preventing layout regressions.
 ---
 
-# Explorasa Layout Management
+# Goofy Layout Management
 
 ## When to use
 
@@ -64,7 +64,7 @@ Shell chrome uses CSS classes from `packages/ui/src/styles/theme-surfaces.css`:
 
 ## Regression checklist (run before marking done)
 
-1. `pnpm --filter @explorasa/desktop test`
+1. `pnpm --filter @goofy/desktop test`
 2. Playwright or Tauri shell: title bar visible at `top: 0`, not scrolled off
 3. Theme/settings in title bar right, not `fixed` on pane
 4. Both panes show status bar when `showStatusBar` true

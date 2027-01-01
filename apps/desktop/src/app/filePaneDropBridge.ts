@@ -1,6 +1,6 @@
 /** 窗格拖放提交事件：由 App 订阅并走 useFileOps（与 F5/F6 完全同函数） */
 
-export const FILE_PANE_DROP_COMMIT_EVENT = "explorasa:file-pane-drop-commit";
+export const FILE_PANE_DROP_COMMIT_EVENT = "goofy:file-pane-drop-commit";
 
 export type FilePaneDropCommitDetail = {
   paths: string[];

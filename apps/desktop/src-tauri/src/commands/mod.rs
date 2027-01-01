@@ -1,3 +1,4 @@
+pub mod dir_watch_commands;
 pub mod archive_commands;
 pub mod bookmark_commands;
 pub mod config_commands;

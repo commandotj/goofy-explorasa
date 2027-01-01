@@ -27,16 +27,16 @@ module.exports = {
         "\\.(css|less|scss|sass)$": "identity-obj-proxy",
         "^react$": path.join(reactDir, "index.js"),
         "^react-dom$": path.join(reactDomDir, "index.js"),
-        "^@explorasa/file-ops$": path.join(
+        "^@goofy/file-ops$": path.join(
             __dirname,
             "../../packages/file-ops/src/index.ts"
         ),
-        "^@explorasa/file-ops/(.*)$": path.join(
+        "^@goofy/file-ops/(.*)$": path.join(
             __dirname,
             "../../packages/file-ops/src/$1"
         ),
         // 单元测试直接引用 ui 源码子路径，避免通过 barrel 加载整包（React 双实例 / SplitterLayout）
-        "^@explorasa/ui/src/(.*)$": path.join(
+        "^@goofy/ui/src/(.*)$": path.join(
             __dirname,
             "../../packages/ui/src/$1"
         ),

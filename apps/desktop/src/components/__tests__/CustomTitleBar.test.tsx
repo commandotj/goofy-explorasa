@@ -13,7 +13,7 @@ describe("CustomTitleBar", () => {
       />
     );
 
-    expect(screen.getByText("双域 · Explorasa")).toBeVisible();
+    expect(screen.getByText("Goofy")).toBeVisible();
   });
 
   it("exposes data-tauri-drag-region for window dragging", () => {

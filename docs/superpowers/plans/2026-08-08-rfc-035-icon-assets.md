@@ -72,7 +72,7 @@ Inspect `apps/desktop/src-tauri/icons/32x32.png` and `128x128@2x.png`. Accept on
 ### Task 3: RFC state and full verification
 
 **Files:**
-- Modify: `.spec/rfc/035-shuangyu-brand-identity.md`
+- Modify: `.spec/rfc/completed/0035-shuangyu-brand-identity.md`
 - Modify: `.spec/TASK_TRACKING.md`
 - Modify: `.spec/ROADMAP.md`
 
@@ -103,7 +103,7 @@ Expected: all commands exit 0. Report unrelated failure as separate repository h
 - [ ] **Step 4: Commit focused icon milestone**
 
 ```bash
-git add .spec/ROADMAP.md .spec/TASK_TRACKING.md .spec/rfc/035-shuangyu-brand-identity.md apps/desktop/src-tauri/icons apps/desktop/public/icon.svg apps/desktop/public/favicon.ico
+git add .spec/ROADMAP.md .spec/TASK_TRACKING.md .spec/rfc/completed/0035-shuangyu-brand-identity.md apps/desktop/src-tauri/icons apps/desktop/public/icon.svg apps/desktop/public/favicon.ico
 git commit -m "feat(desktop): add shuangyu app icon"
 ```
 
@@ -125,7 +125,7 @@ git commit -m "feat(desktop): add shuangyu app icon"
 - Modify: `apps/desktop/src-tauri/tauri.conf.json`
 - Modify: `apps/desktop/src-tauri/src/menu.rs`
 - Modify: `apps/desktop/e2e/example.spec.ts`
-- Modify: `.spec/rfc/035-shuangyu-brand-identity.md`
+- Modify: `.spec/rfc/completed/0035-shuangyu-brand-identity.md`
 - Modify: `.spec/TASK_TRACKING.md`
 
 **Interfaces:**

@@ -1,5 +1,5 @@
 {
-  "name": "explorasa-monorepo",
+  "name": "goofy-monorepo",
   "private": true,
   "scripts": {
     "dev": "pangu",
@@ -9,10 +9,10 @@
     "clippy": "cargo clippy --workspace --all-targets -- -D warnings",
     "pre-commit": "pnpm lint && pnpm clippy",
     "clean": "turbo clean",
-    "desktop": "pnpm --filter @explorasa/desktop run tauri:dev",
-    "desktop:build": "pnpm --filter @explorasa/desktop run tauri:build",
-    "site:dev": "pnpm --filter @explorasa/site dev",
-    "site:build": "pnpm --filter @explorasa/site build",
+    "desktop": "pnpm --filter @goofy/desktop run tauri:dev",
+    "desktop:build": "pnpm --filter @goofy/desktop run tauri:build",
+    "site:dev": "pnpm --filter @goofy/site dev",
+    "site:build": "pnpm --filter @goofy/site build",
     "prepare": "husky"
   },
   "devDependencies": {

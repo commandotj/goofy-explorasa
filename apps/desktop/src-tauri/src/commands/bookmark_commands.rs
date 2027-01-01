@@ -77,8 +77,13 @@ impl Default for BookmarksData {
 // 辅助函数
 // ---------------------------------------------------------------------------
 
-/// 获取书签配置文件完整路径：`<config_dir>/explorasa/bookmarks.json`
+/// 获取书签配置文件完整路径：`<config_dir>/goofy/bookmarks.json`
 fn bookmarks_path() -> Result<PathBuf, String> {
+    let config = dirs::config_dir().ok_or("无法获取系统配置目录")?;
+    Ok(config.join("goofy").join(BOOKMARKS_FILENAME))
+}
+
+fn legacy_bookmarks_path() -> Result<PathBuf, String> {
     let config = dirs::config_dir().ok_or("无法获取系统配置目录")?;
     Ok(config.join("explorasa").join(BOOKMARKS_FILENAME))
 }
@@ -86,7 +91,7 @@ fn bookmarks_path() -> Result<PathBuf, String> {
 /// 确保配置目录存在
 async fn ensure_config_dir() -> Result<(), String> {
     let config = dirs::config_dir().ok_or("无法获取系统配置目录")?;
-    let dir = config.join("explorasa");
+    let dir = config.join("goofy");
     if !dir.exists() {
         fs::create_dir_all(&dir)
             .await
@@ -105,10 +110,16 @@ async fn ensure_config_dir() -> Result<(), String> {
 #[tauri::command]
 pub async fn load_bookmarks() -> Result<BookmarksData, String> {
     let path = bookmarks_path()?;
-    if !path.exists() {
-        return Ok(BookmarksData::default());
-    }
-    let content = fs::read_to_string(&path)
+    let read_path = if path.exists() {
+        path
+    } else {
+        let legacy = legacy_bookmarks_path()?;
+        if !legacy.exists() {
+            return Ok(BookmarksData::default());
+        }
+        legacy
+    };
+    let content = fs::read_to_string(&read_path)
         .await
         .map_err(|e| format!("读取书签文件失败: {}", e))?;
     let data: BookmarksData =
@@ -252,7 +263,7 @@ mod tests {
         let result = bookmarks_path();
         assert!(result.is_ok());
         let p = result.unwrap();
-        assert!(p.to_string_lossy().contains("explorasa"));
+        assert!(p.to_string_lossy().contains("goofy"));
         assert!(p.to_string_lossy().contains(BOOKMARKS_FILENAME));
     }
 }

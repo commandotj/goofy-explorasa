@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { DesktopIcon, DiscIcon } from "@radix-ui/react-icons";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { computeDeviceBarMaxVisible } from "@explorasa/ui/src/deviceBarLayout";
+import { computeDeviceBarMaxVisible } from "@goofy/ui/src/deviceBarLayout";
 
 export interface DeviceInfo {
     device: string;
